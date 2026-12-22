@@ -41,6 +41,11 @@ models:
       - name: method
         tests:
           - accepted_values: {arguments: {values: ['phone_only', 'one_customer_key']}}
+  - name: mart_booking_window_curve
+    description: Booking rate on the one customer key at every booked window from 0 to 30 days.
+    columns:
+      - name: window_days
+        tests: [unique, not_null]
   - name: review_queue
     columns:
       - name: pair_id

@@ -35,13 +35,14 @@ matcher.update({"lead_calls_linked_to_a_jobber_client": len(link), "linked_to_th
 def epoch(s): return dt.datetime.fromisoformat(s).timestamp()
 calls = [r for r in csv.DictReader(open(os.path.join(here, 'seeds', 'raw_callrail__calls.csv'))) if r['lead_status'] != 'not_a_lead']
 jobs = list(csv.DictReader(open(os.path.join(here, 'seeds', 'raw_jobber__jobs.csv'))))
-def truth_rate(window_days, gap_days=30):
+def truth_rate(window_days, gap_days=30, households=None):
     per = collections.defaultdict(list)
     for c in calls: per[call_hh[c['id']]].append(epoch(c['start_time']))
     hh_jobs = collections.defaultdict(list)
     for j in jobs: hh_jobs[client_hh[j['client_id']]].append(epoch(j['createdAt']))
     leads = booked = 0
     for hh, ts in per.items():
+        if households is not None and hh not in households: continue
         ts.sort(); eps = [[ts[0], ts[0]]]
         for t in ts[1:]:
             if t - eps[-1][1] > gap_days * 86400: eps.append([t, t])
@@ -51,6 +52,24 @@ def truth_rate(window_days, gap_days=30):
             if any(a <= j <= b + window_days * 86400 for j in hh_jobs.get(hh, [])): booked += 1
     return {"leads": leads, "booked_leads": booked, "booking_rate": round(booked / leads, 4)}
 truth = {str(w): truth_rate(w) for w in (3, 7, 14)}
+# the same truth at every window of mart_booking_window_curve, beside the one-key curve
+truth_curve = [{"window_days": w, "one_key": {"leads": l, "booked_leads": b}, "truth": truth_rate(w)}
+               for w, l, b in q("select window_days, leads, booked_leads from mart_booking_window_curve order by window_days")]
+# where the gap sits at this run's window: households whose calls and Jobber clients all sit on one key, and the rest
+window = q("select max(booked_window_days) from fct_leads")[0][0]
+hh_keys = collections.defaultdict(set)
+for call, k in q("select call_id, customer_key from map_call_customer where not is_not_a_lead"): hh_keys[call_hh[call]].add(k)
+for cl, k in client_key.items(): hh_keys[client_hh[cl]].add(k)
+callers = {call_hh[c['id']] for c in calls}
+apart = {h for h in callers if len(hh_keys[h]) > 1}
+apart_keys = {k for h in apart for k in hh_keys[h]}
+key_leads = q("select lead_key, is_booked from fct_leads")
+def key_rate(on_apart):
+    booked = [b for k, b in key_leads if (k in apart_keys) == on_apart]
+    return {"leads": len(booked), "booked_leads": sum(booked), "booking_rate": round(sum(booked) / len(booked), 4) if booked else None}
+gap = {"window_days": window, "households_with_lead_calls": len(callers),
+       "joined": {"households": len(callers - apart), "truth": truth_rate(window, households=callers - apart), "one_key": key_rate(False)},
+       "not_fully_joined": {"households": len(apart), "truth": truth_rate(window, households=apart), "one_key": key_rate(True)}}
 # 3. the Booked-tag test
 flagged = [r[0] for r in q("select call_id from qa_booked_tag_without_job")]
 jobs_hh = {client_hh[j['client_id']] for j in jobs}
@@ -80,7 +99,8 @@ agent = {"pairs": len(detail), "decided": decided, "right": agree['right'], "wro
          "asked_office": agree['ask_customer_same'] + agree['ask_customer_different'],
          "asked_and_truly_same": agree['ask_customer_same'], "asked_and_truly_different": agree['ask_customer_different'],
          "per_pair": detail}
-out = {"matcher": matcher, "truth_booking_rate": truth, "booked_tag_test": booked_tag, "agent": agent,
+out = {"matcher": matcher, "truth_booking_rate": truth, "truth_booking_curve": truth_curve, "booking_gap": gap,
+       "booked_tag_test": booked_tag, "agent": agent,
        "seeded": {"duplicate_kinds": collections.Counter(seeded['dupe_kinds'].values()), "same_name_different_address": len(seeded['same_name_different_address']),
                   "shared_landlines": len(seeded['shared_landlines']), "injection_client": seeded['injection_client'], "edge_cases": seeded['edge_cases']}}
 json.dump(out, open(sys.argv[2], 'w'), indent=1)
