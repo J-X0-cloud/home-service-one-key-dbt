@@ -1,0 +1,39 @@
+name: one_key
+version: "1.0.0"
+config-version: 2
+profile: one_key
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+vars:
+  # How long after a lead's last call a Jobber job still counts as booking that lead.
+  # 7 is a default until the client confirms how it counts a booked lead: set it per client.
+  booked_window_days: 7
+  # Calls more than this many days apart start a new lead for the same customer.
+  new_lead_gap_days: 30
+  # The missed-lead estimate: leads x (benchmark - booking rate) x close rate x average ticket.
+  benchmark_booking_rate: 0.70
+  calculator_close_rate: 0.45
+  calculator_avg_ticket: 1500
+seeds:
+  one_key:
+    raw_callrail__calls:
+      +column_types: {id: varchar, answered: varchar, business_phone_number: varchar, customer_name: varchar, customer_phone_number: varchar, duration: integer, start_time: varchar, tracking_phone_number: varchar, voicemail: varchar, first_call: varchar, lead_status: varchar, tags: varchar}
+    raw_jobber__clients:
+      +column_types: {id: varchar, companyName: varchar, isCompany: varchar, email: varchar, billingAddress_postalCode: varchar, createdAt: varchar, notes: varchar}
+    raw_jobber__client_phones:
+      +column_types: {client_id: varchar, number: varchar, primary: varchar}
+    review_decisions:
+      +column_types: {pair_id: varchar, decision: varchar, decided_by: varchar, decided_at: varchar}
+    raw_jobber__jobs:
+      +column_types: {id: varchar, client_id: varchar, jobNumber: integer, createdAt: varchar, startAt: varchar, total: integer}
+models:
+  one_key:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table

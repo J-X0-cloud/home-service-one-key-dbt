@@ -1,0 +1,57 @@
+version: 2
+models:
+  - name: stg_callrail__calls
+    columns:
+      - name: is_not_a_lead
+        description: Null means a lead_status value CallRail does not document. The build stops until it is mapped.
+        tests: [not_null]
+      - name: tagged_booked
+        tests: [not_null]
+  - name: dim_customer
+    description: One row per customer across CallRail and Jobber.
+    columns:
+      - name: customer_key
+        tests: [unique, not_null]
+  - name: map_call_customer
+    columns:
+      - name: call_id
+        tests: [unique, not_null]
+      - name: customer_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_customer'), field: customer_key}}
+  - name: map_client_customer
+    columns:
+      - name: client_id
+        tests: [unique, not_null]
+      - name: customer_key
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_customer'), field: customer_key}}
+  - name: fct_leads
+    columns:
+      - name: lead_id
+        tests: [unique, not_null]
+  - name: fct_leads_phone_only
+    columns:
+      - name: lead_id
+        tests: [unique, not_null]
+  - name: mart_booking_rate
+    columns:
+      - name: method
+        tests:
+          - accepted_values: {arguments: {values: ['phone_only', 'one_customer_key']}}
+  - name: review_queue
+    columns:
+      - name: pair_id
+        tests: [unique, not_null]
+      - name: rule
+        tests:
+          - accepted_values: {arguments: {values: ['shared_phone_different_households', 'same_address_name_differs', 'caller_name_matches_client']}}
+  - name: proposed_changes
+    columns:
+      - name: change_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values: {arguments: {values: ['proposed']}}

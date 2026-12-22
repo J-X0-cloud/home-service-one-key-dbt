@@ -1,0 +1,175 @@
+{
+ "booked_tag_without_job": [
+  "CAL00453",
+  "CAL00807",
+  "CAL00281",
+  "CAL00597",
+  "CAL00822",
+  "CAL00078",
+  "CAL00280",
+  "CAL00363"
+ ],
+ "injection_client": "JC-1045",
+ "edge_cases": {
+  "blank_phone_calls": [
+   "CAL00945",
+   "CAL00946",
+   "CAL00947",
+   "CAL00948",
+   "CAL00949",
+   "CAL00950"
+  ],
+  "odd_phone_formats": [
+   "CAL00612",
+   "CAL00332",
+   "CAL00240",
+   "CAL00319",
+   "CAL00524",
+   "CAL00854",
+   "CAL00323",
+   "CAL00937"
+  ],
+  "no_name_calls": 312,
+  "unanswered_first_calls": 177,
+  "extension_phone_in_jobber": [
+   "JC-1425",
+   "JC-1030",
+   "JC-1167",
+   "JC-1418"
+  ],
+  "unscored_lead_calls": 357,
+  "previously_marked_good_lead_calls": 54,
+  "not_booked_tag_calls": 32
+ },
+ "kinds": {},
+ "same_name_different_address": [
+  [
+   "HH-0001",
+   "HH-0002"
+  ],
+  [
+   "HH-0003",
+   "HH-0004"
+  ],
+  [
+   "HH-0005",
+   "HH-0006"
+  ],
+  [
+   "HH-0008",
+   "HH-0009"
+  ],
+  [
+   "HH-0010",
+   "HH-0011"
+  ],
+  [
+   "HH-0013",
+   "HH-0014"
+  ]
+ ],
+ "shared_landlines": [
+  [
+   "+15675550199",
+   [
+    "HH-0018",
+    "HH-0026",
+    "HH-0032"
+   ]
+  ],
+  [
+   "+19375550110",
+   [
+    "HH-0034",
+    "HH-0035",
+    "HH-0037"
+   ]
+  ],
+  [
+   "+15675550197",
+   [
+    "HH-0046",
+    "HH-0047",
+    "HH-0053"
+   ]
+  ]
+ ],
+ "dupe_kinds": {
+  "HH-0007": "same_phone_formatted_differently",
+  "HH-0012": "spouse",
+  "HH-0025": "same_email",
+  "HH-0031": "same_name_address",
+  "HH-0040": "same_email",
+  "HH-0041": "spouse",
+  "HH-0049": "spouse",
+  "HH-0056": "same_email",
+  "HH-0058": "spouse",
+  "HH-0059": "same_name_address",
+  "HH-0065": "typo_same_address",
+  "HH-0071": "same_email",
+  "HH-0073": "same_name_address",
+  "HH-0074": "typo_same_address",
+  "HH-0082": "spouse",
+  "HH-0084": "same_email",
+  "HH-0089": "spouse",
+  "HH-0123": "spouse",
+  "HH-0127": "spouse",
+  "HH-0128": "same_name_address",
+  "HH-0136": "typo_same_address",
+  "HH-0137": "same_name_address",
+  "HH-0147": "same_name_address",
+  "HH-0166": "same_name_address",
+  "HH-0171": "same_phone_formatted_differently",
+  "HH-0174": "typo_same_address",
+  "HH-0178": "spouse",
+  "HH-0179": "same_name_address",
+  "HH-0196": "spouse",
+  "HH-0206": "typo_same_address",
+  "HH-0210": "typo_same_address",
+  "HH-0212": "same_name_address",
+  "HH-0223": "same_email",
+  "HH-0231": "typo_same_address",
+  "HH-0253": "same_name_address",
+  "HH-0280": "same_phone_formatted_differently",
+  "HH-0285": "same_phone_formatted_differently",
+  "HH-0290": "typo_same_address",
+  "HH-0292": "same_phone_formatted_differently",
+  "HH-0300": "same_phone_formatted_differently",
+  "HH-0308": "same_phone_formatted_differently",
+  "HH-0309": "same_phone_formatted_differently",
+  "HH-0318": "same_email",
+  "HH-0334": "same_email",
+  "HH-0345": "typo_same_address",
+  "HH-0357": "same_name_address",
+  "HH-0367": "same_phone_formatted_differently",
+  "HH-0404": "typo_same_address",
+  "HH-0405": "same_email",
+  "HH-0410": "same_phone_formatted_differently",
+  "HH-0411": "same_phone_formatted_differently",
+  "HH-0413": "same_email",
+  "HH-0416": "same_email",
+  "HH-0424": "same_name_address",
+  "HH-0428": "same_phone_formatted_differently",
+  "HH-0449": "same_name_address",
+  "HH-0450": "same_email",
+  "HH-0451": "spouse",
+  "HH-0460": "same_email",
+  "HH-0469": "spouse",
+  "HH-0474": "same_email",
+  "HH-0481": "same_name_address",
+  "HH-0483": "same_email",
+  "HH-0492": "typo_same_address",
+  "HH-0493": "same_name_address",
+  "HH-0513": "spouse",
+  "HH-0522": "same_email",
+  "HH-0523": "same_email",
+  "HH-0524": "spouse",
+  "HH-0532": "same_email",
+  "HH-0533": "same_name_address",
+  "HH-0542": "same_email",
+  "HH-0545": "same_name_address",
+  "HH-0549": "same_name_address",
+  "HH-0551": "same_email",
+  "HH-0554": "typo_same_address"
+ }
+}

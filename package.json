@@ -1,0 +1,6 @@
+{
+  "name": "one-key-dq-agent",
+  "private": true,
+  "description": "Only needed to call the data-quality agent again (RUN_AGENT=1). The note check runs on plain node.",
+  "dependencies": { "@anthropic-ai/sdk": "^1.22.0" }
+}

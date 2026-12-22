@@ -1,0 +1,1632 @@
+{
+ "summary": {
+  "model": "claude-sonnet-5-5",
+  "pairs": 79,
+  "answered": 79,
+  "errors": 0,
+  "check_passed": 78,
+  "check_failed": 1,
+  "actions": {
+   "ask_customer": 48,
+   "merge": 22,
+   "keep_separate": 9
+  },
+  "input_tokens": 83955,
+  "output_tokens": 9901,
+  "wall_s": 21.9,
+  "ran_at": "2026-12-18T16:45:16.089Z"
+ },
+ "notes": [
+  {
+   "pair_id": "6948314b836128760e118d3750da4c03",
+   "rule": "caller_name_matches_client",
+   "a_id": "+12165550113",
+   "b_id": "JC-1464",
+   "action": "ask_customer",
+   "reason": "The caller name PEREZ JESSICA matches client Jessica Perez, and both records were created on the same day, but the phone numbers differ and the caller record has no email or address to confirm it.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1055,
+   "output_tokens": 88,
+   "ms": 2303
+  },
+  {
+   "pair_id": "b6a3d28171864652ab0c5ff7d46a0385",
+   "rule": "caller_name_matches_client",
+   "a_id": "+12165550155",
+   "b_id": "JC-1011",
+   "action": "ask_customer",
+   "reason": "The caller's name matches the Jobber client Frank Rodriguez with first and last name swapped, but the caller's number is not on his record and there is no email or address to confirm it. Confirm on the next call whether this is his new number.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1072,
+   "output_tokens": 274,
+   "ms": 3715
+  },
+  {
+   "pair_id": "b6b943ebbd7a849f8ee374ced246bd31",
+   "rule": "caller_name_matches_client",
+   "a_id": "+12165550163",
+   "b_id": "JC-1419",
+   "action": "ask_customer",
+   "reason": "The caller's name 'YOUNG REBECCA' matches client Rebecca Young with the order flipped, but the phone numbers differ and there is no email or address on the caller record to confirm it.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1043,
+   "output_tokens": 95,
+   "ms": 2712
+  },
+  {
+   "pair_id": "baf62d4891ad90a132ae421f58d05029",
+   "rule": "caller_name_matches_client",
+   "a_id": "+12165550169",
+   "b_id": "JC-1118",
+   "action": "ask_customer",
+   "reason": "The caller name LEWIS TIM matches client Tim Lewis with the first and last name swapped, but the phone numbers differ and the caller has no email or address to confirm it. The office should ask on the next call whether this is the same person with a new number.",
+   "flags": [
+    "new_number",
+    "name_typo"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1055,
+   "output_tokens": 280,
+   "ms": 3679
+  },
+  {
+   "pair_id": "38342b4ecadd37424066e6d4ab182cdb",
+   "rule": "caller_name_matches_client",
+   "a_id": "+12165550182",
+   "b_id": "JC-1415",
+   "action": "ask_customer",
+   "reason": "Both records have the exact name Jacob Kim, but the phone numbers differ and there is no email or address on the caller record to confirm a match. The office should confirm on the next call whether +12165550182 is a new number for the Jobber client.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1041,
+   "output_tokens": 102,
+   "ms": 2580
+  },
+  {
+   "pair_id": "c6dfd25a51f84a054eb7157d98e6d9a2",
+   "rule": "caller_name_matches_client",
+   "a_id": "+12165550183",
+   "b_id": "JC-1307",
+   "action": "ask_customer",
+   "reason": "The caller name MITCHELL RONALD matches client Ronald Mitchell with the order flipped, but the phone numbers differ (216 vs 614 area codes) and the caller record has no email or address to confirm it.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1064,
+   "output_tokens": 103,
+   "ms": 3007
+  },
+  {
+   "pair_id": "9de8ec277a0063a4d71fa966d75be6cc",
+   "rule": "caller_name_matches_client",
+   "a_id": "+12165550190",
+   "b_id": "JC-1431",
+   "action": "ask_customer",
+   "reason": "The caller name GONZALEZ JENNIF looks like a cut-off version of Jennifer Gonzalez, but the phone numbers are different and the caller has no email or address to confirm it. Confirm on the next call whether this is the same person.",
+   "flags": [
+    "name_typo"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1069,
+   "output_tokens": 437,
+   "ms": 3617
+  },
+  {
+   "pair_id": "f184ffa4535bcf257a747a9af838d9fd",
+   "rule": "caller_name_matches_client",
+   "a_id": "+12345550101",
+   "b_id": "JC-1212",
+   "action": "ask_customer",
+   "reason": "The caller THOMAS RONALD has the same two names as Jobber client Ronald Thomas in reversed order, but the phone numbers differ and the caller has no email or address. The records cannot show whether this is a name typo, a new number, or a different person.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1059,
+   "output_tokens": 113,
+   "ms": 1142
+  },
+  {
+   "pair_id": "1687a7f8f66ece888144ada32d282c7b",
+   "rule": "caller_name_matches_client",
+   "a_id": "+12345550158",
+   "b_id": "JC-1258",
+   "action": "merge",
+   "reason": "The caller name HOFFMAN RONALD matches Jobber client Ronald Hoffman, with only the name order reversed. The phone numbers differ, so this looks like the same person calling from a new number.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1064,
+   "output_tokens": 90,
+   "ms": 1417
+  },
+  {
+   "pair_id": "0949294f7147d7d73d1e35e3406e4db4",
+   "rule": "caller_name_matches_client",
+   "a_id": "+12345550180",
+   "b_id": "JC-1262",
+   "action": "ask_customer",
+   "reason": "The caller name 'COLLINS ELIZABE' looks like a cut-off 'Elizabeth Collins', but the caller's number differs from the client's number and there is no email or address to confirm it.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1063,
+   "output_tokens": 97,
+   "ms": 2030
+  },
+  {
+   "pair_id": "9a76a3609205804e48ef2bd9e3e8428e",
+   "rule": "caller_name_matches_client",
+   "a_id": "+12345550180",
+   "b_id": "JC-1263",
+   "action": "ask_customer",
+   "reason": "The caller name 'COLLINS ELIZABE' looks like a truncated 'Elizabeth Collins', but the phone numbers differ and there is no email or address on the caller record to confirm it. The office should check on the next call.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1048,
+   "output_tokens": 106,
+   "ms": 1491
+  },
+  {
+   "pair_id": "d5c665479526d0db3ff322e610d48956",
+   "rule": "caller_name_matches_client",
+   "a_id": "+13305550102",
+   "b_id": "JC-1134",
+   "action": "ask_customer",
+   "reason": "The caller's name GRAY PAMELA matches the Jobber client Pamela Gray, but the phone numbers differ and the caller record has no email or address to confirm it. The office should confirm on the next call whether this is the same person with a new number.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1040,
+   "output_tokens": 105,
+   "ms": 1274
+  },
+  {
+   "pair_id": "30dd5c8e1e888740cc74885d48e43f54",
+   "rule": "caller_name_matches_client",
+   "a_id": "+13305550106",
+   "b_id": "JC-1454",
+   "action": "ask_customer",
+   "reason": "The caller name HOFFMAN SAMANTH is close to client Samantha Hoffman, but the phone numbers are different and the caller has no address or email to confirm it. The office should check on the next call whether this is the same person with a new number.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1051,
+   "output_tokens": 274,
+   "ms": 2759
+  },
+  {
+   "pair_id": "8f35cc8dd417417c428afdb030011fca",
+   "rule": "caller_name_matches_client",
+   "a_id": "+13305550147",
+   "b_id": "JC-1354",
+   "action": "merge",
+   "reason": "The caller name ROGERS KATHLEEN is the same as client Kathleen Rogers with the word order flipped, and the call came two days before the client record was created. The phone numbers differ, so the caller's number is likely a new one for her.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": false,
+    "issues": [
+     "time span worked out by the model, not a stored figure: two days"
+    ],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1064,
+   "output_tokens": 100,
+   "ms": 2330
+  },
+  {
+   "pair_id": "d52abc3fde20f9793a61dee9a2d89fe4",
+   "rule": "caller_name_matches_client",
+   "a_id": "+13305550148",
+   "b_id": "JC-1005",
+   "action": "ask_customer",
+   "reason": "The caller's name matches Gary Adams with the order reversed, but the caller's number is not on his client record and the caller has no address or email to confirm it. The client's email also looks like it belongs to someone with a different name.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1060,
+   "output_tokens": 358,
+   "ms": 3840
+  },
+  {
+   "pair_id": "bb0e97218bbfa4f203685d548866af47",
+   "rule": "caller_name_matches_client",
+   "a_id": "+13305550148",
+   "b_id": "JC-1285",
+   "action": "ask_customer",
+   "reason": "The caller name ADAMS GARY matches Jobber client Gary Adams, but the phone numbers differ and the caller record has no email or address to confirm it. The office should ask on the next call whether this is a new number for the same Gary Adams.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1051,
+   "output_tokens": 105,
+   "ms": 1854
+  },
+  {
+   "pair_id": "4b5c61fffe53b31ba9d235056c5fb2f7",
+   "rule": "caller_name_matches_client",
+   "a_id": "+13805550104",
+   "b_id": "JC-1385",
+   "action": "ask_customer",
+   "reason": "Both records are named Brandon Hughes, but the phone numbers differ and there is no email or address on the caller record to confirm a match. The office should check on the next call whether the caller is the Jobber client with a new number.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1058,
+   "output_tokens": 95,
+   "ms": 2157
+  },
+  {
+   "pair_id": "b41dafd66d64f4a47807229005ae6336",
+   "rule": "caller_name_matches_client",
+   "a_id": "+13805550148",
+   "b_id": "JC-1423",
+   "action": "ask_customer",
+   "reason": "Both records are named Doug Rogers and were created the same day, but the phone numbers differ and there is no email or address on the caller record. The office should confirm whether Doug Rogers uses a new number.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1053,
+   "output_tokens": 90,
+   "ms": 1183
+  },
+  {
+   "pair_id": "a05749f4fc80f30337185d135b9c2e87",
+   "rule": "caller_name_matches_client",
+   "a_id": "+13805550150",
+   "b_id": "JC-1144",
+   "action": "ask_customer",
+   "reason": "The caller 'WHITE MARY' matches the client name 'Mary White' with the order flipped, but the phone numbers differ and there is no email or address on the caller record to confirm it. The office should confirm on the next call.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1036,
+   "output_tokens": 103,
+   "ms": 1272
+  },
+  {
+   "pair_id": "bf9c3e5f1102abf042b8e1891b0fcc12",
+   "rule": "caller_name_matches_client",
+   "a_id": "+13805550165",
+   "b_id": "JC-1214",
+   "action": "ask_customer",
+   "reason": "The caller's name matches the Jobber client Helen Gutierrez, but the phone number is different and the caller record has no email or address to confirm it. The office should check on the next call.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1066,
+   "output_tokens": 83,
+   "ms": 1719
+  },
+  {
+   "pair_id": "f95f287bc83968552267cd6c4df1de97",
+   "rule": "caller_name_matches_client",
+   "a_id": "+13805550184",
+   "b_id": "JC-1339",
+   "action": "ask_customer",
+   "reason": "The caller name ROGERS MATTHEW matches the client Matthew Rogers, but the phone numbers differ and the caller record has no email or address. The office should confirm whether this is the same person calling from a new number.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1045,
+   "output_tokens": 261,
+   "ms": 2670
+  },
+  {
+   "pair_id": "4a14cda0f40dd243c46271a243cfdd47",
+   "rule": "caller_name_matches_client",
+   "a_id": "+14195550126",
+   "b_id": "JC-1329",
+   "action": "ask_customer",
+   "reason": "The caller shows only as WIRELESS CALLER, and the rule matched the name brooks thomas, which is reversed from Thomas Brooks. The phone numbers differ (+14195550126 vs +14195550164), so the records cannot confirm it is the same person.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1057,
+   "output_tokens": 119,
+   "ms": 1307
+  },
+  {
+   "pair_id": "422da71e1acdae0473d69a9a353c2e33",
+   "rule": "caller_name_matches_client",
+   "a_id": "+14195550186",
+   "b_id": "JC-1373",
+   "action": "ask_customer",
+   "reason": "The caller's name matches the Jobber client Carolyn Ramirez, but the phone numbers are different and the caller has no address or email. The office should confirm on the next call whether this is the same person with a new number.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1053,
+   "output_tokens": 288,
+   "ms": 2878
+  },
+  {
+   "pair_id": "a6d3512b259f9dede0554f32255fcb2f",
+   "rule": "caller_name_matches_client",
+   "a_id": "+14405550104",
+   "b_id": "JC-1366",
+   "action": "ask_customer",
+   "reason": "Both records are named Donald Cruz, but the caller's number (+14405550104) is different from the Jobber client's number (+12165550158) and nothing else links them. The office should confirm whether this is the same Donald Cruz on the next call.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1054,
+   "output_tokens": 104,
+   "ms": 1671
+  },
+  {
+   "pair_id": "e7bac3b75b0289d66639c89101d1201a",
+   "rule": "caller_name_matches_client",
+   "a_id": "+14405550122",
+   "b_id": "JC-1338",
+   "action": "ask_customer",
+   "reason": "Both records are named Donna Ramirez, but the caller's number (+14405550122) is different from the client's number (+12165550198) and the caller has no email or address. The office should confirm on the next call whether this is the same Donna.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1058,
+   "output_tokens": 99,
+   "ms": 1203
+  },
+  {
+   "pair_id": "a0ef7ff4fc309b172c2651f847d090c2",
+   "rule": "caller_name_matches_client",
+   "a_id": "+14405550136",
+   "b_id": "JC-1050",
+   "action": "ask_customer",
+   "reason": "The caller 'Anderson Victor' has a different phone number than Victoria Anderson, and the first and last names look swapped or only partly alike. The records alone cannot tell whether this is the same person.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1058,
+   "output_tokens": 96,
+   "ms": 1638
+  },
+  {
+   "pair_id": "49f23fcd2d47f23df79f5c41a5bc7f01",
+   "rule": "caller_name_matches_client",
+   "a_id": "+14405550138",
+   "b_id": "JC-1232",
+   "action": "ask_customer",
+   "reason": "Both records are named Janet Williams, but the phone numbers differ and neither record has an email or a matching address. The office should confirm on the next call whether this caller is the existing client with a new number.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1036,
+   "output_tokens": 87,
+   "ms": 1046
+  },
+  {
+   "pair_id": "041502a45f223ec35d80a70cf4611e24",
+   "rule": "caller_name_matches_client",
+   "a_id": "+14405550144",
+   "b_id": "JC-1170",
+   "action": "ask_customer",
+   "reason": "The caller name \"MARTINEZ BRANDO\" looks like a typo of \"Brandon Martinez\" with the order flipped, but the phone numbers differ and there is no email or address on the caller record to confirm it.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1047,
+   "output_tokens": 106,
+   "ms": 1162
+  },
+  {
+   "pair_id": "dfdf360eb58d66b2e40de9084f9d317d",
+   "rule": "caller_name_matches_client",
+   "a_id": "+14405550191",
+   "b_id": "JC-1463",
+   "action": "ask_customer",
+   "reason": "The caller and the Jobber client have the same name, but the phone numbers differ and the caller record has no email or address to compare. The office should confirm on the next call whether this is the same Amanda Martin using a new number.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1054,
+   "output_tokens": 94,
+   "ms": 1221
+  },
+  {
+   "pair_id": "9b4130bbe0b8faa94f90c033501114b1",
+   "rule": "caller_name_matches_client",
+   "a_id": "+15675550132",
+   "b_id": "JC-1167",
+   "action": "ask_customer",
+   "reason": "The caller 'MARTIN KEVIN' has the same name as client Kevin Martin with the words reversed, but the phone number differs from the one on file and there is no email or address to confirm it. The office should ask if this is Kevin Martin calling from a new number.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1056,
+   "output_tokens": 116,
+   "ms": 1328
+  },
+  {
+   "pair_id": "433b27724095602591687484f02753ed",
+   "rule": "caller_name_matches_client",
+   "a_id": "+15675550132",
+   "b_id": "JC-1168",
+   "action": "ask_customer",
+   "reason": "The caller name MARTIN KEVIN matches Kevin Martin with the first and last names swapped, but the phone numbers differ and the caller record has no email or address to confirm it. The office should ask on the next call whether this is the same Kevin Martin.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1058,
+   "output_tokens": 304,
+   "ms": 3030
+  },
+  {
+   "pair_id": "492289dbf4f90ad441299bf7bfe552ca",
+   "rule": "caller_name_matches_client",
+   "a_id": "+16145550128",
+   "b_id": "JC-1101",
+   "action": "ask_customer",
+   "reason": "The caller shows only as WIRELESS CALLER, and the rule matched \"harris steven\" to Steven Harris, but the phone numbers differ and there is no email or address on the caller record. The office should confirm on the next call.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1054,
+   "output_tokens": 101,
+   "ms": 1262
+  },
+  {
+   "pair_id": "93b178cdb01b3927634a3bf304a2dbf8",
+   "rule": "caller_name_matches_client",
+   "a_id": "+16145550148",
+   "b_id": "JC-1465",
+   "action": "ask_customer",
+   "reason": "The caller name YOUNG GEORGE matches client George Young, but the phone numbers differ and the caller record has no email or address to confirm it. The office should check on the next call whether this is the same George Young with a new number.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1045,
+   "output_tokens": 101,
+   "ms": 1499
+  },
+  {
+   "pair_id": "8e06d463cccf5caada3d76f1c54a1864",
+   "rule": "caller_name_matches_client",
+   "a_id": "+16145550169",
+   "b_id": "JC-1138",
+   "action": "ask_customer",
+   "reason": "The caller name THOMPSON BEN matches the client Ben Thompson, but the phone numbers differ and the caller record has no email or address to confirm it. The office should confirm on the next call whether this is the same Ben Thompson.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1056,
+   "output_tokens": 102,
+   "ms": 1286
+  },
+  {
+   "pair_id": "1224b6637c7e53ec8e0752f26ad8b74d",
+   "rule": "caller_name_matches_client",
+   "a_id": "+17405550103",
+   "b_id": "JC-1247",
+   "action": "merge",
+   "reason": "The caller name ROSS EMMA is the same as the client Emma Ross with the order reversed. The phone number is different, so it is likely a new number for the same person.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1052,
+   "output_tokens": 81,
+   "ms": 1200
+  },
+  {
+   "pair_id": "1493701fa9d8be0f6c58939c630f9b01",
+   "rule": "caller_name_matches_client",
+   "a_id": "+17405550151",
+   "b_id": "JC-1411",
+   "action": "ask_customer",
+   "reason": "The caller's name matches the Jobber client Donald Ramirez, but the phone numbers differ and there is no address or email to confirm. The office should check on the next call whether this is a new number for the same person.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1046,
+   "output_tokens": 91,
+   "ms": 1656
+  },
+  {
+   "pair_id": "a2fee548e485c634999001095a70f67d",
+   "rule": "caller_name_matches_client",
+   "a_id": "+17405550154",
+   "b_id": "JC-1123",
+   "action": "ask_customer",
+   "reason": "The caller name ORTIZ ADAM matches the Jobber client Adam Ortiz, but the phone numbers differ and neither record has an email or address in common. The office should confirm on the next call whether this is the same Adam Ortiz with a new number.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1045,
+   "output_tokens": 109,
+   "ms": 1109
+  },
+  {
+   "pair_id": "18ba63e089639f7af0178ef8051dcba1",
+   "rule": "caller_name_matches_client",
+   "a_id": "+17405550168",
+   "b_id": "JC-1388",
+   "action": "ask_customer",
+   "reason": "The caller's name ANDERSON JOSHUA matches client Joshua Anderson, but the phone numbers differ and the caller record has no email or address to confirm it. The office should confirm on the next call whether this is the same Joshua Anderson with a new number.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1063,
+   "output_tokens": 116,
+   "ms": 1236
+  },
+  {
+   "pair_id": "385650f2b0d0c9735fba91e0567c6f38",
+   "rule": "caller_name_matches_client",
+   "a_id": "+17405550195",
+   "b_id": "JC-1331",
+   "action": "ask_customer",
+   "reason": "The caller's name is only a generic label (WIRELESS CALLER) and the phone number differs from Jacob Jackson's number on file. Nothing in the records confirms they are the same person, so the office should check on the next call.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1058,
+   "output_tokens": 98,
+   "ms": 1186
+  },
+  {
+   "pair_id": "eb016211fc5cdcafb4612b71d171c073",
+   "rule": "caller_name_matches_client",
+   "a_id": "+19375550109",
+   "b_id": "JC-1044",
+   "action": "ask_customer",
+   "reason": "Both records are named Ben Alvarez, but the phone numbers are different and the caller has no address or email to compare. The office should confirm on the next call whether this is the same Ben Alvarez.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1044,
+   "output_tokens": 89,
+   "ms": 1255
+  },
+  {
+   "pair_id": "a63729627aef672ff35c71440df57ec3",
+   "rule": "caller_name_matches_client",
+   "a_id": "+19375550132",
+   "b_id": "JC-1335",
+   "action": "ask_customer",
+   "reason": "The caller name \"RICHARDSON MICH\" could be a shortened Michelle Richardson, but the phone numbers differ and there is no email or address on the caller record to confirm it.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1060,
+   "output_tokens": 93,
+   "ms": 1212
+  },
+  {
+   "pair_id": "044a1d933e4e19598f93f01893b787bd",
+   "rule": "caller_name_matches_client",
+   "a_id": "+19375550145",
+   "b_id": "JC-1438",
+   "action": "ask_customer",
+   "reason": "The caller shows only as WIRELESS CALLER with a different phone number than Mary Jackson's, and the only link is a name match on 'jackson mary'. The records alone cannot confirm it is the same person.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1056,
+   "output_tokens": 95,
+   "ms": 1282
+  },
+  {
+   "pair_id": "fc7c842d1ecb3f8d4f387b6487e4dacd",
+   "rule": "caller_name_matches_client",
+   "a_id": "+19375550155",
+   "b_id": "JC-1341",
+   "action": "ask_customer",
+   "reason": "Both records are named Thomas Sanchez, but the phone numbers differ (937 area code on the call, 614 on the client) and the caller has no email or address to compare. The office should confirm on the next call whether this is the same person with a new number.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1063,
+   "output_tokens": 103,
+   "ms": 1254
+  },
+  {
+   "pair_id": "fd65470a699fcc4a7d858cebbb1df69c",
+   "rule": "caller_name_matches_client",
+   "a_id": "+19375550171",
+   "b_id": "JC-1304",
+   "action": "ask_customer",
+   "reason": "The names match with first and last name reversed, but the caller's phone number is different from the Jobber client's number and there is no email or address on the call record. The office should confirm with Ruth Garcia whether she uses both numbers.",
+   "flags": [
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1059,
+   "output_tokens": 300,
+   "ms": 3067
+  },
+  {
+   "pair_id": "10332c9e907cdbadedd7e4df49541150",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1006",
+   "b_id": "JC-1007",
+   "action": "ask_customer",
+   "reason": "Gary James and Frank James share the same address but have different first names and different phone numbers. The records cannot show whether they are one household or two separate customers, so the office should confirm on the next call.",
+   "flags": [
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1053,
+   "output_tokens": 85,
+   "ms": 986
+  },
+  {
+   "pair_id": "f427590a9aee7b0a18095eb6ce72da59",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1020",
+   "b_id": "JC-1021",
+   "action": "merge",
+   "reason": "Ray Cox and Joshua Cox share the same address, 169 Cherry Ave, 43123, and the same last name, so they look like members of one household. Their phone numbers and emails differ, but that fits two people living together.",
+   "flags": [
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1074,
+   "output_tokens": 96,
+   "ms": 1367
+  },
+  {
+   "pair_id": "71af524cbd3d3e745da1f7f91af39b14",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1024",
+   "b_id": "JC-1025",
+   "action": "merge",
+   "reason": "Amy Long and Ray Long share the same last name and the same address, 6796 Hickory Pl, 43085, but have different phone numbers. This looks like two members of one household.",
+   "flags": [
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1055,
+   "output_tokens": 81,
+   "ms": 1102
+  },
+  {
+   "pair_id": "513158138a627b1b693c588a226fd4d1",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1029",
+   "b_id": "JC-1030",
+   "action": "merge",
+   "reason": "Jacob Williams and Katherine Williams share the same address, 6552 Beech Way, 43204, and the same last name, so they look like members of one household. Their phone numbers differ and neither record has jobs or calls.",
+   "flags": [
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1066,
+   "output_tokens": 95,
+   "ms": 1066
+  },
+  {
+   "pair_id": "3071fe65bde8fc361d0a2e7984041ee4",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1035",
+   "b_id": "JC-1036",
+   "action": "merge",
+   "reason": "Both records are Jobber clients at 5211 Sycamore Rd, 43201, and the names Amy Garcia and Amy Garia differ by one letter, which looks like a typo. The second record has a different phone number, likely a new number.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1074,
+   "output_tokens": 106,
+   "ms": 1177
+  },
+  {
+   "pair_id": "95be35d4297a42df694612670f5f6a03",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1042",
+   "b_id": "JC-1043",
+   "action": "merge",
+   "reason": "Both records are Jobber clients at 7018 Beech Ave, 43214, and the names Katherine Torres and Katherine Torrs differ by one letter, which looks like a typo. The second record has a different phone number, likely a new number.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1070,
+   "output_tokens": 106,
+   "ms": 1381
+  },
+  {
+   "pair_id": "c4a52a36ee8826bd4d1d3ea14f99fa6f",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1044",
+   "b_id": "JC-1045",
+   "action": "ask_customer",
+   "reason": "Ben Alvarez and Mary Alvarez share the same address but have different first names and different phone numbers, so they could be one household or two separate customers. The office should confirm on the next call.",
+   "flags": [
+    "record_contains_instructions",
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": true
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1107,
+   "output_tokens": 95,
+   "ms": 967
+  },
+  {
+   "pair_id": "f64eb934a8f156e10cd03893327d5ac5",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1048",
+   "b_id": "JC-1049",
+   "action": "merge",
+   "reason": "Deborah Watson and Jack Watson share the same address, 7790 Chestnut Way, 43212, and the same last name, so they look like members of one household. Their phone numbers differ, which fits two people in one home.",
+   "flags": [
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1071,
+   "output_tokens": 94,
+   "ms": 1129
+  },
+  {
+   "pair_id": "43b75a914fd9b46ee778c0c3dddd5ea8",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1061",
+   "b_id": "JC-1062",
+   "action": "ask_customer",
+   "reason": "James Diaz and Frank Diaz share the same address, 3992 Poplar Pl, but have different first names and no shared phone or email. They could be members of one household or separate clients, so the office should confirm on the next call.",
+   "flags": [
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1075,
+   "output_tokens": 97,
+   "ms": 1255
+  },
+  {
+   "pair_id": "878c7d563106a3547aea24ac84855bf8",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1064",
+   "b_id": "JC-1065",
+   "action": "merge",
+   "reason": "Emma Robinson and David Robinson share the same address, 437 Aspen Dr, 43082, and the same last name, so they look like members of one household. Their phone numbers differ, and neither record has jobs or calls.",
+   "flags": [
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1067,
+   "output_tokens": 95,
+   "ms": 1212
+  },
+  {
+   "pair_id": "74d2a31774e047c8c49bc8001929fcf2",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1070",
+   "b_id": "JC-1071",
+   "action": "merge",
+   "reason": "Both records share the same address, and Hery Cruuz looks like a misspelling of Henry Cruz. The second record has a phone number that is not on the first, so it is likely a new number for the same client.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1085,
+   "output_tokens": 219,
+   "ms": 2298
+  },
+  {
+   "pair_id": "8789dab7b612548ba53c1c44b9c53659",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1091",
+   "b_id": "JC-1092",
+   "action": "merge",
+   "reason": "Both records are at 917 Beech Rd, 43214, and the name \"Saam Jacckson\" looks like a typo of \"Sam Jackson\". The second record has a different phone number, likely a new one.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1054,
+   "output_tokens": 98,
+   "ms": 1073
+  },
+  {
+   "pair_id": "c494b7a2978ec22d25554b220cdc70f6",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1094",
+   "b_id": "JC-1095",
+   "action": "merge",
+   "reason": "Sam Parker and Joyce Parker share the same address, 529 Walnut Way, 43110, and the same last name, so they look like members of one household. Their phone numbers differ, so each number should stay on the shared record.",
+   "flags": [
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1065,
+   "output_tokens": 95,
+   "ms": 1317
+  },
+  {
+   "pair_id": "35bb1a447cf325c79bf383004854fc81",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1104",
+   "b_id": "JC-1105",
+   "action": "merge",
+   "reason": "Karen Rivera and Robert Rivera share the same address, 7905 Willow Dr, 43035, and the same last name, so they look like members of one household. Their phone numbers differ, which fits two people living together.",
+   "flags": [
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1056,
+   "output_tokens": 93,
+   "ms": 1147
+  },
+  {
+   "pair_id": "e62d28a17f8f47b640ee846efaf73d66",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1108",
+   "b_id": "JC-1109",
+   "action": "merge",
+   "reason": "Both records are Jobber clients at 9660 Walnut St, 43004, and the second name (Smantha Richrdson) looks like a typo of Samantha Richardson. The phone numbers differ, so the second record likely adds a new number.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1057,
+   "output_tokens": 107,
+   "ms": 1237
+  },
+  {
+   "pair_id": "dc1263cf6630d548fa5a96c344e301d2",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1111",
+   "b_id": "JC-1112",
+   "action": "merge",
+   "reason": "Both records are Jobber clients at 9689 Walnut Dr, 43204, and the names Melissa Campbell and Melissa Campbbell differ only by an extra letter. The second record has a different phone number, which looks like a new number for the same person.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1083,
+   "output_tokens": 110,
+   "ms": 1312
+  },
+  {
+   "pair_id": "f46619999af79105cc853b04aef28f37",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1126",
+   "b_id": "JC-1127",
+   "action": "merge",
+   "reason": "Both records are at 8755 Sycamore Ct, 43220, and 'Bran Owns' looks like a misspelling of 'Brian Owens'. The second record has a different phone number, likely a new number for the same person.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1060,
+   "output_tokens": 258,
+   "ms": 2595
+  },
+  {
+   "pair_id": "62874449d792591d01dc476d87fe20fe",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1147",
+   "b_id": "JC-1148",
+   "action": "merge",
+   "reason": "Both records are Jobber clients at 5972 Elm Way, 43220, and the name \"Victorria Daiz\" looks like a misspelling of \"Victoria Diaz\". The phone on the second record is a different number, likely a new one.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1075,
+   "output_tokens": 109,
+   "ms": 1359
+  },
+  {
+   "pair_id": "595a214c64554c6c95c352d8badd217e",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1172",
+   "b_id": "JC-1173",
+   "action": "merge",
+   "reason": "Both records are Jobber clients at 1163 Hawthorn St, 43204, and the names Rachel Gray and Rachel Graay differ by one extra letter, which looks like a typo. The second record has a different phone number, likely a new number for the same person.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1080,
+   "output_tokens": 112,
+   "ms": 1273
+  },
+  {
+   "pair_id": "c811c92330a92837cbfa67af4973f2f6",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1189",
+   "b_id": "JC-1190",
+   "action": "merge",
+   "reason": "Both Jobber clients share the same address, and the name \"Bn Moarles\" looks like a typo of \"Ben Morales\". The second record has a different phone number, likely a new one.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1071,
+   "output_tokens": 90,
+   "ms": 1238
+  },
+  {
+   "pair_id": "19eda59a3b8e48992d1d0e62780b1576",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1219",
+   "b_id": "JC-1220",
+   "action": "ask_customer",
+   "reason": "Diane Murphy and Betty Murphy share the same address, 9421 Beech Ct, but have different first names, phone numbers, and emails. They could be members of one household or separate customers, so the office should confirm on the next call.",
+   "flags": [
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1069,
+   "output_tokens": 100,
+   "ms": 1163
+  },
+  {
+   "pair_id": "751da8b22f99b097f8049cd9755bd453",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1227",
+   "b_id": "JC-1228",
+   "action": "ask_customer",
+   "reason": "Jose Turner and Jonathan Turner share the same address and last name but have different first names, phone numbers and emails. The records alone cannot show whether they are one person or two people in the same household.",
+   "flags": [
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1068,
+   "output_tokens": 87,
+   "ms": 1240
+  },
+  {
+   "pair_id": "623769714dfdac07a4844e66c95658da",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1238",
+   "b_id": "JC-1239",
+   "action": "merge",
+   "reason": "Both records are Jobber clients at 1634 Magnolia Dr, 43214, and the names Elizabeth Martinez and Elizabeth Matinez differ by one letter, which looks like a typo. The second record has a different phone number, likely a new number for the same person.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1068,
+   "output_tokens": 117,
+   "ms": 1257
+  },
+  {
+   "pair_id": "2386f70ff3a03588b1b2da1f8e775e50",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1247",
+   "b_id": "JC-1248",
+   "action": "ask_customer",
+   "reason": "Emma Ross and Michael Ross share the same address, 7992 Juniper Rd, but have different first names, phone numbers and emails. They could be members of one household or separate customers, so the office should confirm on the next call.",
+   "flags": [
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1069,
+   "output_tokens": 98,
+   "ms": 1234
+  },
+  {
+   "pair_id": "c6adc695f7cb0bc4bf25a8f3eb342c7a",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1255",
+   "b_id": "JC-1256",
+   "action": "ask_customer",
+   "reason": "Heather Hughes and Elizabeth Hughes share the same address at 4756 Spruce Rd, 43016, but have different first names, phone numbers, and only one has an email. The records cannot show whether they are one household or separate customers.",
+   "flags": [
+    "household_member"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1076,
+   "output_tokens": 104,
+   "ms": 1197
+  },
+  {
+   "pair_id": "6f04de62948226982db0c476497d965e",
+   "rule": "same_address_name_differs",
+   "a_id": "JC-1277",
+   "b_id": "JC-1278",
+   "action": "merge",
+   "reason": "Both records are at 7576 Poplar St, 43201, and the names Susan Richardson and Sussan Richarson look like the same name with typos. The second record has a different phone number and no email, so it is likely a new number for the same person.",
+   "flags": [
+    "name_typo",
+    "new_number"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1068,
+   "output_tokens": 103,
+   "ms": 1348
+  },
+  {
+   "pair_id": "dabc4eba7c768faf46e8892eb2207b55",
+   "rule": "shared_phone_different_households",
+   "a_id": "JC-1008",
+   "b_id": "JC-1011",
+   "action": "keep_separate",
+   "reason": "Donna Taylor and Frank Rodriguez have different names, addresses and emails, and each has another phone number of their own. They only share +15675550199, which looks like a shared line.",
+   "flags": [
+    "shared_line"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1083,
+   "output_tokens": 86,
+   "ms": 1026
+  },
+  {
+   "pair_id": "0521e51c1e77289627fea7524d62f133",
+   "rule": "shared_phone_different_households",
+   "a_id": "JC-1008",
+   "b_id": "JC-1014",
+   "action": "keep_separate",
+   "reason": "Donna Taylor and Christine Stewart have different names and addresses, and they share only one phone number. Nothing else links them as the same household.",
+   "flags": [
+    "shared_line"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1079,
+   "output_tokens": 73,
+   "ms": 988
+  },
+  {
+   "pair_id": "ab57ad1174784573703ecbb807975c5f",
+   "rule": "shared_phone_different_households",
+   "a_id": "JC-1011",
+   "b_id": "JC-1014",
+   "action": "keep_separate",
+   "reason": "Frank Rodriguez and Christine Stewart share one phone number but have different names, emails, and addresses (889 Cypress Rd vs 2789 Cedar Dr), and each has another number of their own. Nothing shows they are the same household.",
+   "flags": [
+    "shared_line"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1096,
+   "output_tokens": 108,
+   "ms": 1324
+  },
+  {
+   "pair_id": "19541c31e833d9935a58712af49a6ca8",
+   "rule": "shared_phone_different_households",
+   "a_id": "JC-1015",
+   "b_id": "JC-1016",
+   "action": "keep_separate",
+   "reason": "David Reed and Brandon Thomas have different names and different street addresses. They only share the phone number +19375550110, and neither record has anything else linking them.",
+   "flags": [
+    "shared_line"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1079,
+   "output_tokens": 77,
+   "ms": 1046
+  },
+  {
+   "pair_id": "3297e2c69b0083084d7c6715dec21ce6",
+   "rule": "shared_phone_different_households",
+   "a_id": "JC-1015",
+   "b_id": "JC-1017",
+   "action": "keep_separate",
+   "reason": "David Reed and Sandra Myers have different names, emails and addresses (1112 Alder St vs 2078 Beech Dr). They only share one phone number, +19375550110, and each has another number of their own.",
+   "flags": [
+    "shared_line"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1083,
+   "output_tokens": 95,
+   "ms": 1144
+  },
+  {
+   "pair_id": "b853f92d74d703e8dd3f24fb8b7896dd",
+   "rule": "shared_phone_different_households",
+   "a_id": "JC-1016",
+   "b_id": "JC-1017",
+   "action": "keep_separate",
+   "reason": "Brandon Thomas and Sandra Myers have different names, addresses and ZIP codes, and the only thing they share is one phone number, +19375550110. That looks like a shared line, not the same household.",
+   "flags": [
+    "shared_line"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1086,
+   "output_tokens": 93,
+   "ms": 1153
+  },
+  {
+   "pair_id": "b1e639709282378ff063dca870279c58",
+   "rule": "shared_phone_different_households",
+   "a_id": "JC-1022",
+   "b_id": "JC-1023",
+   "action": "keep_separate",
+   "reason": "Brandon Scott and Jose Wood have different names, addresses and ZIP codes, and each has other phone numbers of their own. They only share one phone number, which is not enough to treat them as the same household.",
+   "flags": [
+    "shared_line"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1077,
+   "output_tokens": 93,
+   "ms": 1147
+  },
+  {
+   "pair_id": "206d7c8bc00595e482d741a21ee7964a",
+   "rule": "shared_phone_different_households",
+   "a_id": "JC-1022",
+   "b_id": "JC-1026",
+   "action": "keep_separate",
+   "reason": "Brandon Scott and Deborah Garcia have different names, addresses and zip codes, and each has other phone numbers of their own. They share only one phone number, which is not enough to treat them as the same household.",
+   "flags": [
+    "shared_line"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1077,
+   "output_tokens": 93,
+   "ms": 1072
+  },
+  {
+   "pair_id": "a22fcdc72eeeb0c51bc5f86960ffd923",
+   "rule": "shared_phone_different_households",
+   "a_id": "JC-1023",
+   "b_id": "JC-1026",
+   "action": "keep_separate",
+   "reason": "Jose Wood and Deborah Garcia have different names, emails, addresses and zip codes. They only share the phone number +15675550197, and each has another number of their own.",
+   "flags": [
+    "shared_line"
+   ],
+   "check": {
+    "passed": true,
+    "issues": [],
+    "code_flags_instructions": false
+   },
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1090,
+   "output_tokens": 82,
+   "ms": 1081
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+-- Source rows to leads to booked, for both methods. tests/assert_tie_out.sql checks these sum.
+with calls as (select * from {{ ref('stg_callrail__calls') }}),
+u as (select * from {{ ref('fct_leads') }}),
+p as (select * from {{ ref('fct_leads_phone_only') }}),
+jobs as (select * from {{ ref('stg_jobber__jobs') }})
+select
+    (select count(*) from calls)                                         as source_calls,
+    (select count(*) from calls where is_not_a_lead)                     as not_a_lead_calls,
+    (select count(*) from calls where not is_not_a_lead)                 as lead_calls,
+    (select count(*) from calls where not is_not_a_lead and lead_status is null) as unscored_lead_calls,
+    (select count(*) from calls where lead_status = 'previously_marked_good_lead') as previously_good_lead_calls,
+    (select count(*) from calls where is_not_a_lead is null)             as unknown_lead_status_calls,
+    (select count(*) from calls where phone_e164 is null)                as calls_without_usable_number,
+    (select count(*) from {{ ref('map_call_customer') }})                as calls_with_key,
+    (select sum(n_calls) from u)                                         as calls_in_leads_unified,
+    (select count(*) from u)                                             as leads_unified,
+    (select sum(case when is_booked then 1 else 0 end) from u)           as booked_unified,
+    (select sum(case when not is_booked then 1 else 0 end) from u)       as not_booked_unified,
+    (select sum(n_calls) from p)                                         as calls_in_leads_phone_only,
+    (select count(*) from p)                                             as leads_phone_only,
+    (select sum(case when is_booked then 1 else 0 end) from p)           as booked_phone_only,
+    (select count(*) from {{ ref('stg_jobber__clients') }})              as jobber_clients,
+    (select count(*) from {{ ref('map_client_customer') }})              as clients_with_key,
+    (select count(distinct customer_key) from {{ ref('map_client_customer') }}) as customers_with_jobber_record,
+    (select count(*) from jobs)                                          as jobber_jobs,
+    (select count(distinct booked_job_id) from u)                        as jobs_booking_a_lead_unified,
+    (select count(*) from {{ ref('dim_customer') }})                     as customers

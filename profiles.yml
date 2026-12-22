@@ -1,0 +1,15 @@
+# Local run: DuckDB file. For BigQuery, swap this target for the dbt-bigquery one below (commented).
+one_key:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: one_key.duckdb
+      threads: 4
+    # bigquery:
+    #   type: bigquery
+    #   method: oauth            # or service-account on Cloud Run
+    #   project: <client-gcp-project>
+    #   dataset: <client_dataset>
+    #   location: US
+    #   threads: 4
