@@ -55,13 +55,16 @@ truth = {str(w): truth_rate(w) for w in (3, 7, 14)}
 # the same truth at every window of mart_booking_window_curve, beside the one-key curve
 truth_curve = [{"window_days": w, "one_key": {"leads": l, "booked_leads": b}, "truth": truth_rate(w)}
                for w, l, b in q("select window_days, leads, booked_leads from mart_booking_window_curve order by window_days")]
-# where the gap sits at this run's window: households whose calls and Jobber clients all sit on one key, and the rest
+# where the gap sits at this run's window: households whose calls and Jobber clients sit on one key of their own,
+# and the rest (on more than one key, or on a key shared with another household)
 window = q("select max(booked_window_days) from fct_leads")[0][0]
-hh_keys = collections.defaultdict(set)
+hh_keys, key_hhs = collections.defaultdict(set), collections.defaultdict(set)
 for call, k in q("select call_id, customer_key from map_call_customer where not is_not_a_lead"): hh_keys[call_hh[call]].add(k)
 for cl, k in client_key.items(): hh_keys[client_hh[cl]].add(k)
+for h, ks in hh_keys.items():
+    for k in ks: key_hhs[k].add(h)
 callers = {call_hh[c['id']] for c in calls}
-apart = {h for h in callers if len(hh_keys[h]) > 1}
+apart = {h for h in callers if len(hh_keys[h]) > 1 or any(len(key_hhs[k]) > 1 for k in hh_keys[h])}
 apart_keys = {k for h in apart for k in hh_keys[h]}
 key_leads = q("select lead_key, is_booked from fct_leads")
 def key_rate(on_apart):

@@ -23,17 +23,29 @@ first_job as (
      and j.created_epoch >= l.first_call_epoch
     group by l.lead_id, l.last_call_epoch
 ),
+first_window as (
+    -- the shortest whole-day window that books each lead (0 when the job came before the last call)
+    select greatest(cast(ceil(seconds_after_last_call / 86400.0) as {{ dbt.type_int() }}), 0) as window_days
+    from first_job
+),
+newly_booked as (
+    select window_days, count(*) as leads_added from first_window group by window_days
+),
 windows as (
     {% for d in range(0, max_days + 1) %}
     select {{ d }} as window_days{% if not loop.last %} union all{% endif %}
     {% endfor %}
 ),
 curve as (
-    select w.window_days, c.leads, count(f.lead_id) as booked_leads
+    -- a lead booked at a window stays booked at every longer one, so booked leads are a running sum
+    select
+        w.window_days,
+        c.leads,
+        sum(coalesce(n.leads_added, 0)) over (order by w.window_days rows between unbounded preceding and current row)
+            as booked_leads
     from windows w
     cross join lead_count c
-    left join first_job f on f.seconds_after_last_call <= w.window_days * 86400
-    group by w.window_days, c.leads
+    left join newly_booked n on n.window_days = w.window_days
 )
 select
     window_days,
@@ -42,5 +54,5 @@ select
     round(1.0 * booked_leads / nullif(leads, 0), 4) as booking_rate,
     -- leads that only count as booked once the window is this many days instead of one day fewer (null at 0)
     booked_leads - lag(booked_leads) over (order by window_days) as added_vs_previous_day,
-    window_days = {{ var('booked_window_days') }} as is_current_window
+    window_days = {{ var('booked_window_days') | int }} as is_current_window
 from curve

@@ -85,8 +85,8 @@ same-name pairs are kept separate.
   keyed; the booking rate rows match the leads table; the monthly rows add up to the total.
 - assert_window_curve_matches_booking_rate: the curve's row at the current booked_window_days is not the same leads
   and booked leads as mart_booking_rate, so the curve and the headline rate drifted apart.
-- assert_window_curve_never_decreases: a longer window booked fewer leads than a shorter one, which only a broken job
-  rule can do.
+- assert_window_curve_never_decreases: a longer window shows fewer booked leads than a shorter one, so a change to the
+  curve model broke its running count.
 - warn_booked_tag_without_job (warn): lists calls the office tagged Booked with no Jobber job once the window has
   passed: 30 at 3 days, 29 at 7, 25 at 14. It warns instead of failing because a person has to look: at 7 days, 8 are
   planted on purpose (no job at all) and the test lists all 8; the other 21 are households that do have a Jobber
@@ -150,17 +150,18 @@ The window is a setting per client, not one number for everyone. For a real shop
 curve and its own definition of a booked lead (booked on the call, booked within a week, or the visit done): the curve
 shows what each extra day adds, and the definition the business already uses picks the point on it.
 
-On this made-up shop the shape comes from how scripts/generate_shop.py makes the data: it books most leads on the call
-(the job a few minutes to 3 hours later) and gives the rest a job from a few hours to about 22 days after the last
-call. So the curve here shows the method, not a real shop's answer, and the flat line from day 23 is where the
-generator stops, not a finding.
+On this made-up shop the shape comes from how scripts/generate_shop.py makes the data: it books about half of its
+leads, most of those on the call (the job a few minutes to 3 hours later) and the others a few hours to about 22 days
+after the last call. So the curve here shows the method, not a real shop's answer, and the flat line from day 23 is
+where the generator stops, not a finding.
 
 Against the made-up ground truth (scripts/eval.py, which runs the same leads and window on the true household and
 writes truth_booking_curve and booking_gap to out/eval.json), the true rate at 7 days is 248 of 528 leads (47.0%),
 against 223 of 572 (39.0%) on the one customer key. The whole gap is in the 88 households the key has not fully joined
-yet (their calls and Jobber clients still sit on more than one key): the truth counts them as 95 leads with 51 booked,
-the key as 139 leads with 26 booked. For the other 405 households the key and the truth agree exactly, 197 of 433. The
-true curve has the same shape: it also jumps on day 1 and adds nothing after day 22.
+yet (their calls and Jobber clients sit on more than one key, or share a key with another household): the truth counts
+them as 95 leads with 51 booked, the key as 139 leads with 26 booked. For the other 405 households the key and the
+truth agree exactly, 197 of 433. The true curve has the same shape: it also jumps on day 1 and adds nothing after
+day 22.
 
 ## Data-quality notes on the review queue
 
@@ -196,6 +197,6 @@ To call the model again: `npm install`, set ANTHROPIC_API_KEY, then `RUN_AGENT=1
 - CallRail and Jobber only. CallRail fields follow its public v3 API; Jobber fields follow its GraphQL Client,
   PhoneNumber and Job objects, flattened. Confirm both on the first real pull.
 - Nothing is written back to Jobber or CallRail: proposed_changes and audit_log are tables.
-- A booked window longer than new_lead_gap_days (30) lets one job book two leads of the same customer. assert_tie_out
-  catches it and fails the build: at 45 days, 2 jobs each book two leads.
+- A booked window over 30 days (new_lead_gap_days) can let one job book two leads of the same customer. assert_tie_out
+  fails the build once booked leads outnumber the jobs that booked them: on this data, from 42 days.
 - The n8n flows, Looker dashboards and close rate are not built here.
