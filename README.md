@@ -20,7 +20,7 @@ Python 3.11, dbt-core 1.12.8, dbt-duckdb 1.12.0, duckdb 2.0.1 (pinned in require
     dbt build --profiles-dir . --vars '{booked_window_days: 3}'
     dbt build --profiles-dir . --vars '{booked_window_days: 14}'
 
-Each build loads 5 seeds, builds 23 models and runs 33 tests: 32 pass and 1 warns on purpose (the Booked-tag check,
+Each build loads 5 seeds, builds 23 models and runs 34 tests: 33 pass and 1 warns on purpose (the Booked-tag check,
 below). To see the result:
 
     python -c "import duckdb; print(duckdb.connect('one_key.duckdb').sql(\"select method, leads, booked_leads, booking_rate from mart_booking_rate where period = 'all'\"))"
@@ -66,7 +66,7 @@ same-name pairs are kept separate.
 
 ## The tests, and what each one stops
 
-33 in total.
+34 in total.
 
 - unique and not_null on every key (customer_key, call_id, client_id, both lead_id columns, pair_id, change_id,
   window_days): a customer, call, lead, change or window counted twice or lost.
@@ -78,6 +78,9 @@ same-name pairs are kept separate.
   here executes a merge).
 - assert_every_call_has_exactly_one_key, assert_every_client_has_exactly_one_key: a call or client with no customer or
   with two.
+- assert_every_job_has_a_client: a Jobber job with no client, or with one that is not in the clients table. The key joins
+  jobs through the client, so that job would drop out of the booking rate without a word. The build fails before the
+  rate is made, and the test's query returns the jobs.
 - assert_labels_converged: the identity passes stopped early. If one more pass would still change a label, it fails.
 - assert_held_pairs_never_merged: a pair held for a person got merged anyway.
 - assert_tie_out, 9 checks: calls = not a lead + lead calls; every call keyed; every lead call in exactly one lead (both
