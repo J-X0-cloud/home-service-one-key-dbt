@@ -1,15 +1,22 @@
 -- Every lead in the shop, checked again from the raw titles with the client's rule written out here: a repair within
--- 2 days of the last call, an install within 14, anything else within the default. Shares no window or job type code
--- with the models. Returns each lead whose booked flag is wrong, so a wrong window shows which leads it moved.
-with job as (
+-- 2 days of the last call, an install within 14, anything else (a title with neither word, or both) within the
+-- default. Shares no window or job type code with the models, so a change to which words make a type is made here too.
+-- Returns each lead whose booked flag is wrong, so a wrong window shows which leads it moved.
+with titled as (
+    select id, client_id,
+           concat(' ', {{ regex_replace_all("lower(coalesce(title, ''))", '[^a-z0-9]+', ' ') }}) as words
+    from {{ ref('raw_jobber__jobs') }}
+),
+job as (
     select
         m.customer_key as lead_key, s.created_epoch,
         case
-            when lower(r.title) like '%repair%' then 2
-            when lower(r.title) like '%install%' then 14
-            else {{ var('booked_window_days') | int }}
+            when r.words like '% repair%' and r.words like '% install%' then {{ var('booked_window_days') }}
+            when r.words like '% repair%' then 2
+            when r.words like '% install%' then 14
+            else {{ var('booked_window_days') }}
         end as days
-    from {{ ref('raw_jobber__jobs') }} r
+    from titled r
     join {{ ref('stg_jobber__jobs') }} s on s.job_id = r.id
     join {{ ref('map_client_customer') }} m on m.client_id = r.client_id
 ),

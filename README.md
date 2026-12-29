@@ -103,7 +103,8 @@ same-name pairs are kept separate.
 - job_type_from_title (unit test): a title landed on the wrong type.
 - assert_booked_leads_follow_the_client_windows: checks every lead in the shop again from the raw job titles, with 2
   and 14 written out in the test, so it shares no window code with the models.
-- assert_booked_by_job_type_adds_up: the split by job type does not add up to the booking rate.
+- assert_booked_by_job_type_adds_up: the split by job type does not add up to the booking rate, or shows a window its
+  leads were not booked with.
 - warn_booked_tag_without_job (warn): lists calls the office tagged Booked with no Jobber job. With no job there is no
   job type yet, so it waits out the longest window (14 days) before it calls one missing. It lists 25, and warns
   instead of failing because a person has to look: 8 are planted on purpose (no job at all) and it lists all 8; the
@@ -135,12 +136,14 @@ With one 7-day window for every job it was 223 of 572 (39.0%) on the customer ke
   is booked, by the install.
 - The type comes from the job title, because that is what this data has. Repair is Furnace repair and Heat pump repair;
   install is Thermostat install. Furnace replacement estimate and Water heater replacement say neither word, so they
-  stay on the default; if the shop counts a replacement as an install, add "replacement" to the install words (and to
-  the job_type_from_title test, which fails until it agrees).
+  stay on the default. If the shop counts a replacement as an install, add "replacement" to the install words and to
+  the two tests that write the rule out, job_type_from_title and assert_booked_leads_follow_the_client_windows. They
+  fail until they agree.
 - A title that fits no type, or both, is "other". If a real account has a job type field, stg_jobber__jobs is the one
   place to read it.
 - A wrong window stops the build. Tried on purpose: repair at 1 or 3 days, install at 13 or 15, the two swapped,
-  and the types ignored. Each one fails.
+  and the types ignored. Each one fails. A window that is not a whole number stops it too. The default is not pinned
+  to 7, because it is meant to be moved (next section); the tests check that every other job really uses it.
 
 ### The default for everything else
 

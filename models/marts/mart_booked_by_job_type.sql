@@ -1,10 +1,13 @@
 -- The booked leads of mart_booking_rate (whole period), split by the type of the job that booked them,
 -- with the window that type had. Both methods; the booked leads of one method add up to its booking rate row.
-with windows as (
-    {% for type, days in typed_windows().items() %}
-    select '{{ type }}' as job_type, {{ days | int }} as window_days union all
+with types as (
+    select 'other' as job_type
+    {% for type in var('job_type_title_words') %}
+    union all select '{{ type }}'
     {% endfor %}
-    select 'other', {{ var('booked_window_days') | int }}
+),
+windows as (
+    select job_type, {{ booked_window_days_for('job_type') }} as window_days from types
 ),
 methods as (
     select 'phone_only' as method union all select 'one_customer_key'

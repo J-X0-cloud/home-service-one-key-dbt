@@ -1,7 +1,7 @@
 -- Booking rate on the one customer key at every default window from 0 to 30 days, so the default can be picked from
 -- the data instead of assumed. Same leads and same job rule as fct_leads. Only booked_window_days moves: a job type
 -- with its own window (booked_window_days_by_job_type) keeps it on every row.
-{% set max_days = [30, var('booked_window_days') | int] | max %}
+{% set max_days = [30, default_window_days()] | max %}
 with leads as (
     select lead_id, lead_key, first_call_epoch, last_call_epoch from {{ ref('fct_leads') }}
 ),
@@ -23,7 +23,7 @@ job_window as (
         case
             {% for type, days in typed_windows().items() %}
             when j.job_type = '{{ type }}' then
-                case when j.created_epoch <= l.last_call_epoch + {{ days | int }} * 86400 then 0 end
+                case when j.created_epoch <= l.last_call_epoch + {{ days }} * 86400 then 0 end
             {% endfor %}
             else {{ any_day }}
         end
@@ -68,5 +68,5 @@ select
     round(1.0 * booked_leads / nullif(leads, 0), 4) as booking_rate,
     -- leads that only count as booked once the window is this many days instead of one day fewer (null at 0)
     booked_leads - lag(booked_leads) over (order by window_days) as added_vs_previous_day,
-    window_days = {{ var('booked_window_days') | int }} as is_current_window
+    window_days = {{ default_window_days() }} as is_current_window
 from curve

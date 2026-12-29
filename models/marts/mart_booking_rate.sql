@@ -29,5 +29,5 @@ select
     {{ ticket }} as calculator_avg_ticket,
     round(greatest(0, leads * {{ bench }} - booked_leads) * {{ close }} * {{ ticket }}, 0) as revenue_short_of_benchmark,
     '{{ booked_windows_label() }}' as booked_windows,
-    {{ var('booked_window_days') | int }} as default_window_days
+    {{ default_window_days() }} as default_window_days
 from unioned
