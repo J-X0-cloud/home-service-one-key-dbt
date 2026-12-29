@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command: data -> dbt (3, 7, 14 day windows) -> agent notes (reused unless RUN_AGENT=1) -> note check -> scenario -> eval.
+# One command: data -> dbt (default window 3, 14, 7 days; repair and install keep their own) -> agent notes (reused unless RUN_AGENT=1) -> note check -> scenario -> eval.
 # Needs: python3 with dbt-duckdb (pip install -r requirements.txt) and node 18+ (only for the agent and the note check).
 set -euo pipefail
 cd "$(dirname "$0")/.."

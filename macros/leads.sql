@@ -1,11 +1,11 @@
 {# Turns keyed calls into leads and decides which leads booked.
    keyed_calls: (call_id, lead_key, call_epoch, local_month, answered, tagged_booked) for lead calls only
-   keyed_jobs:  (job_id, lead_key, created_epoch)
+   keyed_jobs:  (job_id, lead_key, created_epoch, job_type)
    A lead is one customer's run of calls; a gap over new_lead_gap_days starts a new one.
-   A lead is booked when a Jobber job for the same key is created from its first call
-   up to booked_window_days after its last call. #}
+   A lead is booked when a Jobber job for the same key is created from its first call up to that job's own
+   window after its last call (macros/booked_window.sql). Every job is checked, not only the first: a repair that
+   came too late does not hide an install that came in time. The booking job is the earliest one inside its window. #}
 {% macro leads_from(keyed_calls, keyed_jobs) %}
-{% set window_s = var('booked_window_days') | int * 86400 %}
 {% set gap_s = var('new_lead_gap_days') | int * 86400 %}
 , ordered as (
     select *, lag(call_epoch) over (partition by lead_key order by call_epoch, call_id) as prev_epoch
@@ -35,21 +35,26 @@ leads as (
     from numbered
     group by lead_key, lead_seq
 ),
+jobs_with_window as (
+    select job_id, lead_key, created_epoch, job_type, {{ booked_window_days_for('job_type') }} as window_days
+    from {{ keyed_jobs }}
+),
 matched as (
-    select l.lead_id, min(j.job_id) as booked_job_id, min(j.created_epoch) as booked_job_epoch
+    select l.lead_id, j.job_id, j.created_epoch, j.job_type, j.window_days,
+           row_number() over (partition by l.lead_id order by j.created_epoch, j.job_id) as job_order
     from leads l
-    join {{ keyed_jobs }} j
+    join jobs_with_window j
       on j.lead_key = l.lead_key
      and j.created_epoch >= l.first_call_epoch
-     and j.created_epoch <= l.last_call_epoch + {{ window_s }}
-    group by l.lead_id
+     and j.created_epoch <= l.last_call_epoch + j.window_days * 86400
 )
 select
     l.*,
-    m.booked_job_id,
-    m.booked_job_epoch,
-    m.booked_job_id is not null as is_booked,
-    {{ var('booked_window_days') }} as booked_window_days
+    m.job_id        as booked_job_id,
+    m.created_epoch as booked_job_epoch,
+    m.job_type      as booked_job_type,
+    m.window_days   as booked_job_window_days,
+    m.job_id is not null as is_booked
 from leads l
-left join matched m using (lead_id)
+left join matched m on m.lead_id = l.lead_id and m.job_order = 1
 {% endmacro %}

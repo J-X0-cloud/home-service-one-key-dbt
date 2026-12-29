@@ -1,0 +1,182 @@
+# The booked window at its edges. The last call is at second 1000000; a day is 86400 seconds.
+# The repair and install windows are NOT set here on purpose: these tests read them from dbt_project.yml, so changing
+# 2 or 14 there, or giving a job the wrong type's window, fails the build. The default is set to 7 here because it is
+# meant to be changed from the command line; "other_at_default" checks that every other job really uses it.
+unit_tests:
+  - name: booked_window_by_job_type
+    description: A repair books up to exactly 2 days after the last call, an install up to 14, anything else up to the default.
+    model: fct_leads
+    overrides:
+      vars: {booked_window_days: 7}
+    given:
+      - input: ref('map_call_customer')
+        rows:
+          - {call_id: c_repair_at_2_days_0, customer_key: repair_at_2_days, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_repair_1s_late_0, customer_key: repair_1s_late, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_install_at_14_days_0, customer_key: install_at_14_days, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_install_1s_late_0, customer_key: install_1s_late, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_other_at_default_0, customer_key: other_at_default, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_other_1s_late_0, customer_key: other_1s_late, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_late_repair_then_install_0, customer_key: late_repair_then_install, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_two_jobs_in_time_0, customer_key: two_jobs_in_time, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_counts_from_last_call_0, customer_key: counts_from_last_call, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_counts_from_last_call_1, customer_key: counts_from_last_call, call_epoch: 1432000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_job_before_first_call_0, customer_key: job_before_first_call, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+      - input: ref('stg_jobber__jobs')
+        rows:
+          - {job_id: j_repair_at_2_days_0, client_id: repair_at_2_days, job_type: repair, created_epoch: 1172800}
+          - {job_id: j_repair_1s_late_0, client_id: repair_1s_late, job_type: repair, created_epoch: 1172801}
+          - {job_id: j_install_at_14_days_0, client_id: install_at_14_days, job_type: install, created_epoch: 2209600}
+          - {job_id: j_install_1s_late_0, client_id: install_1s_late, job_type: install, created_epoch: 2209601}
+          - {job_id: j_other_at_default_0, client_id: other_at_default, job_type: other, created_epoch: 1604800}
+          - {job_id: j_other_1s_late_0, client_id: other_1s_late, job_type: other, created_epoch: 1604801}
+          - {job_id: j_late_repair_then_install_0, client_id: late_repair_then_install, job_type: repair, created_epoch: 1259200}
+          - {job_id: j_late_repair_then_install_1, client_id: late_repair_then_install, job_type: install, created_epoch: 1864000}
+          - {job_id: j_two_jobs_in_time_0, client_id: two_jobs_in_time, job_type: repair, created_epoch: 1086400}
+          - {job_id: j_two_jobs_in_time_1, client_id: two_jobs_in_time, job_type: install, created_epoch: 1003600}
+          - {job_id: j_counts_from_last_call_0, client_id: counts_from_last_call, job_type: repair, created_epoch: 1518400}
+          - {job_id: j_job_before_first_call_0, client_id: job_before_first_call, job_type: repair, created_epoch: 999999}
+      - input: ref('map_client_customer')
+        rows:
+          - {client_id: repair_at_2_days, customer_key: repair_at_2_days}
+          - {client_id: repair_1s_late, customer_key: repair_1s_late}
+          - {client_id: install_at_14_days, customer_key: install_at_14_days}
+          - {client_id: install_1s_late, customer_key: install_1s_late}
+          - {client_id: other_at_default, customer_key: other_at_default}
+          - {client_id: other_1s_late, customer_key: other_1s_late}
+          - {client_id: late_repair_then_install, customer_key: late_repair_then_install}
+          - {client_id: two_jobs_in_time, customer_key: two_jobs_in_time}
+          - {client_id: counts_from_last_call, customer_key: counts_from_last_call}
+          - {client_id: job_before_first_call, customer_key: job_before_first_call}
+    expect:
+      rows:
+        - {lead_key: repair_at_2_days, is_booked: true, booked_job_type: repair, booked_job_window_days: 2}
+        - {lead_key: repair_1s_late, is_booked: false, booked_job_type: null, booked_job_window_days: null}
+        - {lead_key: install_at_14_days, is_booked: true, booked_job_type: install, booked_job_window_days: 14}
+        - {lead_key: install_1s_late, is_booked: false, booked_job_type: null, booked_job_window_days: null}
+        - {lead_key: other_at_default, is_booked: true, booked_job_type: other, booked_job_window_days: 7}
+        - {lead_key: other_1s_late, is_booked: false, booked_job_type: null, booked_job_window_days: null}
+        - {lead_key: late_repair_then_install, is_booked: true, booked_job_type: install, booked_job_window_days: 14}
+        - {lead_key: two_jobs_in_time, is_booked: true, booked_job_type: install, booked_job_window_days: 14}
+        - {lead_key: counts_from_last_call, is_booked: true, booked_job_type: repair, booked_job_window_days: 2}
+        - {lead_key: job_before_first_call, is_booked: false, booked_job_type: null, booked_job_window_days: null}
+
+  - name: booked_window_by_job_type_phone_only
+    description: The phone-only "before" number follows the same windows, so the two methods stay comparable.
+    model: fct_leads_phone_only
+    overrides:
+      vars: {booked_window_days: 7}
+    given:
+      - input: ref('stg_callrail__calls')
+        rows:
+          - {call_id: c_repair_at_2_days_0, phone_e164: repair_at_2_days, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_repair_1s_late_0, phone_e164: repair_1s_late, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_install_at_14_days_0, phone_e164: install_at_14_days, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_install_1s_late_0, phone_e164: install_1s_late, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_other_at_default_0, phone_e164: other_at_default, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_other_1s_late_0, phone_e164: other_1s_late, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_late_repair_then_install_0, phone_e164: late_repair_then_install, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_two_jobs_in_time_0, phone_e164: two_jobs_in_time, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_counts_from_last_call_0, phone_e164: counts_from_last_call, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_counts_from_last_call_1, phone_e164: counts_from_last_call, call_epoch: 1432000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c_job_before_first_call_0, phone_e164: job_before_first_call, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+      - input: ref('stg_jobber__jobs')
+        rows:
+          - {job_id: j_repair_at_2_days_0, client_id: repair_at_2_days, job_type: repair, created_epoch: 1172800}
+          - {job_id: j_repair_1s_late_0, client_id: repair_1s_late, job_type: repair, created_epoch: 1172801}
+          - {job_id: j_install_at_14_days_0, client_id: install_at_14_days, job_type: install, created_epoch: 2209600}
+          - {job_id: j_install_1s_late_0, client_id: install_1s_late, job_type: install, created_epoch: 2209601}
+          - {job_id: j_other_at_default_0, client_id: other_at_default, job_type: other, created_epoch: 1604800}
+          - {job_id: j_other_1s_late_0, client_id: other_1s_late, job_type: other, created_epoch: 1604801}
+          - {job_id: j_late_repair_then_install_0, client_id: late_repair_then_install, job_type: repair, created_epoch: 1259200}
+          - {job_id: j_late_repair_then_install_1, client_id: late_repair_then_install, job_type: install, created_epoch: 1864000}
+          - {job_id: j_two_jobs_in_time_0, client_id: two_jobs_in_time, job_type: repair, created_epoch: 1086400}
+          - {job_id: j_two_jobs_in_time_1, client_id: two_jobs_in_time, job_type: install, created_epoch: 1003600}
+          - {job_id: j_counts_from_last_call_0, client_id: counts_from_last_call, job_type: repair, created_epoch: 1518400}
+          - {job_id: j_job_before_first_call_0, client_id: job_before_first_call, job_type: repair, created_epoch: 999999}
+      - input: ref('stg_jobber__client_phones')
+        rows:
+          - {client_id: repair_at_2_days, phone_e164: repair_at_2_days}
+          - {client_id: repair_1s_late, phone_e164: repair_1s_late}
+          - {client_id: install_at_14_days, phone_e164: install_at_14_days}
+          - {client_id: install_1s_late, phone_e164: install_1s_late}
+          - {client_id: other_at_default, phone_e164: other_at_default}
+          - {client_id: other_1s_late, phone_e164: other_1s_late}
+          - {client_id: late_repair_then_install, phone_e164: late_repair_then_install}
+          - {client_id: two_jobs_in_time, phone_e164: two_jobs_in_time}
+          - {client_id: counts_from_last_call, phone_e164: counts_from_last_call}
+          - {client_id: job_before_first_call, phone_e164: job_before_first_call}
+    expect:
+      rows:
+        - {lead_key: repair_at_2_days, is_booked: true, booked_job_type: repair, booked_job_window_days: 2}
+        - {lead_key: repair_1s_late, is_booked: false, booked_job_type: null, booked_job_window_days: null}
+        - {lead_key: install_at_14_days, is_booked: true, booked_job_type: install, booked_job_window_days: 14}
+        - {lead_key: install_1s_late, is_booked: false, booked_job_type: null, booked_job_window_days: null}
+        - {lead_key: other_at_default, is_booked: true, booked_job_type: other, booked_job_window_days: 7}
+        - {lead_key: other_1s_late, is_booked: false, booked_job_type: null, booked_job_window_days: null}
+        - {lead_key: late_repair_then_install, is_booked: true, booked_job_type: install, booked_job_window_days: 14}
+        - {lead_key: two_jobs_in_time, is_booked: true, booked_job_type: install, booked_job_window_days: 14}
+        - {lead_key: counts_from_last_call, is_booked: true, booked_job_type: repair, booked_job_window_days: 2}
+        - {lead_key: job_before_first_call, is_booked: false, booked_job_type: null, booked_job_window_days: null}
+
+  - name: default_window_follows_its_setting
+    description: Only the jobs with no window of their own move when booked_window_days moves.
+    model: fct_leads
+    overrides:
+      vars: {booked_window_days: 3}
+    given:
+      - input: ref('map_call_customer')
+        rows:
+          - {call_id: a, customer_key: other_at_3_days, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: b, customer_key: other_1s_late, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: c, customer_key: repair_at_3_days, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+          - {call_id: d, customer_key: install_at_14_days, call_epoch: 1000000, local_month: '2026-09', is_not_a_lead: false}
+      - input: ref('stg_jobber__jobs')
+        rows:
+          - {job_id: ja, client_id: other_at_3_days, job_type: other, created_epoch: 1259200}
+          - {job_id: jb, client_id: other_1s_late, job_type: other, created_epoch: 1259201}
+          - {job_id: jc, client_id: repair_at_3_days, job_type: repair, created_epoch: 1259200}
+          - {job_id: jd, client_id: install_at_14_days, job_type: install, created_epoch: 2209600}
+      - input: ref('map_client_customer')
+        rows:
+          - {client_id: other_at_3_days, customer_key: other_at_3_days}
+          - {client_id: other_1s_late, customer_key: other_1s_late}
+          - {client_id: repair_at_3_days, customer_key: repair_at_3_days}
+          - {client_id: install_at_14_days, customer_key: install_at_14_days}
+    expect:
+      rows:
+        - {lead_key: other_at_3_days, is_booked: true}
+        - {lead_key: other_1s_late, is_booked: false}
+        - {lead_key: repair_at_3_days, is_booked: false}
+        - {lead_key: install_at_14_days, is_booked: true}
+
+  - name: job_type_from_title
+    description: The title decides the type, and a title that fits none or more than one gets the default window.
+    model: stg_jobber__jobs
+    given:
+      - input: ref('raw_jobber__jobs')
+        rows:
+          - {id: t0, title: 'Furnace repair', createdAt: '2026-09-01T10:00:00-04:00'}
+          - {id: t1, title: 'Repairs - AC unit', createdAt: '2026-09-01T10:00:00-04:00'}
+          - {id: t2, title: 'AC-REPAIR/tune-up', createdAt: '2026-09-01T10:00:00-04:00'}
+          - {id: t3, title: 'Thermostat install', createdAt: '2026-09-01T10:00:00-04:00'}
+          - {id: t4, title: 'Installation of heat pump', createdAt: '2026-09-01T10:00:00-04:00'}
+          - {id: t5, title: 'Water heater replacement', createdAt: '2026-09-01T10:00:00-04:00'}
+          - {id: t6, title: 'Furnace replacement estimate', createdAt: '2026-09-01T10:00:00-04:00'}
+          - {id: t7, title: 'No heat diagnostic', createdAt: '2026-09-01T10:00:00-04:00'}
+          - {id: t8, title: 'Uninstall old unit', createdAt: '2026-09-01T10:00:00-04:00'}
+          - {id: t9, title: 'Repair leak and install valve', createdAt: '2026-09-01T10:00:00-04:00'}
+          - {id: t10, title: null, createdAt: '2026-09-01T10:00:00-04:00'}
+    expect:
+      rows:
+        - {job_id: t0, job_type: repair}
+        - {job_id: t1, job_type: repair}
+        - {job_id: t2, job_type: repair}
+        - {job_id: t3, job_type: install}
+        - {job_id: t4, job_type: install}
+        - {job_id: t5, job_type: other}
+        - {job_id: t6, job_type: other}
+        - {job_id: t7, job_type: other}
+        - {job_id: t8, job_type: other}
+        - {job_id: t9, job_type: other}
+        - {job_id: t10, job_type: other}

@@ -17,7 +17,8 @@ tests = [{"name": r['unique_id'].split('.')[2], "status": r['status'], "failures
           "time_s": round(r['execution_time'], 3)} for r in rr['results'] if r['unique_id'].startswith('test.')]
 res = {
     "label": label,
-    "booked_window_days": None,
+    "booked_windows": None,
+    "default_window_days": None,
     "run": {"generated_at": rr['metadata']['generated_at'], "dbt_version": rr['metadata']['dbt_version'],
             "adapter": man['metadata'].get('adapter_type'), "elapsed_s": round(rr['elapsed_time'], 2),
             "invocation_id": rr['metadata']['invocation_id'], "statuses": statuses,
@@ -27,10 +28,12 @@ res = {
     "tests": tests,
     "booking_rate": rows("select * from mart_booking_rate order by method, period"),
     "tie_out": rows("select * from mart_tie_out")[0],
+    "booked_by_job_type": rows("select * from mart_booked_by_job_type order by method, job_type"),
     "booked_tag_without_job": rows("""select q.call_id, q.lead_month, q.n_calls, k.caller_id_name, k.phone_e164, k.start_time_local
         from qa_booked_tag_without_job q join stg_callrail__calls k using (call_id) order by k.start_time_local"""),
 }
-res['booked_window_days'] = res['booking_rate'][0]['booked_window_days']
+for k in ('booked_windows', 'default_window_days'):
+    res[k] = res['booking_rate'][0][k]
 json.dump(res, open(os.path.join(out, f'run_{label}.json'), 'w'), indent=1, default=str)
 if len(sys.argv) > 3 and sys.argv[3] == 'full':
     full = {

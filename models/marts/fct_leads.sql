@@ -5,7 +5,7 @@ with keyed_calls as (
     where not is_not_a_lead
 ),
 keyed_jobs as (
-    select j.job_id, m.customer_key as lead_key, j.created_epoch
+    select j.job_id, m.customer_key as lead_key, j.created_epoch, j.job_type
     from {{ ref('stg_jobber__jobs') }} j
     join {{ ref('map_client_customer') }} m using (client_id)
 )

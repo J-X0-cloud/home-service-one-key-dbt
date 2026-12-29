@@ -1,5 +1,5 @@
 -- Booking rate, in the calculator's words: leads that turn into a booked appointment.
--- Both methods, by month and for the whole period.
+-- Both methods, by month and for the whole period. booked_windows says how many days each job type had to land in.
 {% set bench = var('benchmark_booking_rate') %}
 {# The missed-lead gap: leads x (70% benchmark - booking rate) x close rate x average ticket, all vars in dbt_project.yml. #}
 {% set close = var('calculator_close_rate') %}
@@ -28,5 +28,6 @@ select
     {{ close }} as calculator_close_rate,
     {{ ticket }} as calculator_avg_ticket,
     round(greatest(0, leads * {{ bench }} - booked_leads) * {{ close }} * {{ ticket }}, 0) as revenue_short_of_benchmark,
-    {{ var('booked_window_days') }} as booked_window_days
+    '{{ booked_windows_label() }}' as booked_windows,
+    {{ var('booked_window_days') | int }} as default_window_days
 from unioned
