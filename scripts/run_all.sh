@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One command: data -> dbt (default window 3, 14, 7 days; repair and install keep their own) -> agent notes (reused unless RUN_AGENT=1) -> note check -> scenario -> eval.
+# One command: data -> dbt (default window 3, 14, 7 days; repair and install keep their own) -> agent notes (reused unless RUN_AGENT=1) -> note check -> scenario -> eval -> page.
 # Needs: python3 with dbt-duckdb (pip install -r requirements.txt) and node 18+ (only for the agent and the note check).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -32,4 +32,6 @@ $PY scripts/export.py scenario "$OUT"
 empty_decisions
 $DBT build --profiles-dir . > "$OUT/dbt_build_final.log"
 $PY scripts/eval.py "$OUT/agent_notes.json" "$OUT/eval.json" > /dev/null
+$PY scripts/build_page.py
+$PY scripts/check_page.py
 echo "done: $OUT/run_w7.json, run_w3.json, run_w14.json, run_scenario.json, queue.json, eval.json"

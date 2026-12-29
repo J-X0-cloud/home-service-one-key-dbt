@@ -33,6 +33,15 @@ node 18+ for the note check and writes out/*.json:
 
     bash scripts/run_all.sh
 
+## The page for the shop owner
+
+    python scripts/build_page.py      # writes site/index.html from the tables dbt just built
+    python scripts/check_page.py      # reads every number back out of the page and compares it with its table
+
+One plain HTML file with the booking rate, the months, what was booked by job type, a slider for the default window,
+the calls marked Booked with no job, and how many possible duplicates wait for a person. There is no server and nothing
+is loaded from elsewhere. It is a report, not an app: no login, and nothing on it writes back to Jobber or CallRail.
+
 ## The models, in order
 
 1. staging (views)
