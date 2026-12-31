@@ -10,5 +10,6 @@ __pycache__/
 node_modules/
 package-lock.json
 .env
+site/
 out/*
 !out/agent_notes.json
