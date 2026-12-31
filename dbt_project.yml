@@ -8,9 +8,19 @@ test-paths: ["tests"]
 macro-paths: ["macros"]
 target-path: "target"
 vars:
-  # How long after a lead's last call a Jobber job still counts as booking that lead.
-  # 7 is a default until the client confirms how it counts a booked lead: set it per client.
+  # How long after a lead's last call a Jobber job still counts as booking that lead, by the job's type.
+  # These are the client's own numbers: a repair within 2 days, an install within 14.
+  # models/marts/unit_booked_window.yml fails the build when either one changes or lands on the wrong job.
+  booked_window_days_by_job_type:
+    repair: 2
+    install: 14
+  # Every other job. 7 is a default until the client confirms how it counts the rest: set it per client.
   booked_window_days: 7
+  # A job's type comes from its title: a title with a word that starts with one of these is that type.
+  # A title that fits no type, or more than one, is "other" and gets the default window.
+  job_type_title_words:
+    repair: ["repair"]
+    install: ["install"]
   # Calls more than this many days apart start a new lead for the same customer.
   new_lead_gap_days: 30
   # The missed-lead estimate: leads x (benchmark - booking rate) x close rate x average ticket.

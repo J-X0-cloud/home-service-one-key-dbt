@@ -16,17 +16,19 @@ Python 3.11, dbt-core 1.12.8, dbt-duckdb 1.12.0, duckdb 2.0.1 (pinned in require
     python3 -m venv .venv && . .venv/bin/activate
     pip install -r requirements.txt
 
-    dbt build --profiles-dir .                                     # 7-day booked window (the default)
+    dbt build --profiles-dir .                                     # repair 2 days, install 14, anything else 7
     dbt build --profiles-dir . --vars '{booked_window_days: 3}'
     dbt build --profiles-dir . --vars '{booked_window_days: 14}'
 
-Each build loads 5 seeds, builds 23 models and runs 33 tests: 32 pass and 1 warns on purpose (the Booked-tag check,
-below). To see the result:
+The last two move only the default window; repairs and installs keep their own.
+
+Each build loads 5 seeds, builds 24 models and runs 43 tests (39 data tests, 4 unit tests): 42 pass and 1 warns on
+purpose (the Booked-tag check, below). To see the result:
 
     python -c "import duckdb; print(duckdb.connect('one_key.duckdb').sql(\"select method, leads, booked_leads, booking_rate from mart_booking_rate where period = 'all'\"))"
 
-The whole pipeline (makes the data again, builds all three windows, checks the saved data-quality notes, runs the
-review scenario and scores everything against the made-up ground truth) is one command, about 20 seconds. It needs
+The whole pipeline (makes the data again, builds with the default at 3, 7 and 14 days, checks the saved data-quality notes, runs the
+review scenario and scores everything against the made-up ground truth) is one command, under a minute. It needs
 node 18+ for the note check and writes out/*.json:
 
     bash scripts/run_all.sh
@@ -36,7 +38,8 @@ node 18+ for the note check and writes out/*.json:
 1. staging (views)
    - stg_callrail__calls: phone to E.164, caller ID name cleaned (WIRELESS CALLER and the like become null), lead_status
      mapped, the Booked tag matched as an exact tag (so "Not Booked" is not Booked).
-   - stg_jobber__clients, stg_jobber__client_phones, stg_jobber__jobs: names, emails, address keys, phones with
+   - stg_jobber__jobs: the job's type (repair, install or other) from its title.
+   - stg_jobber__clients, stg_jobber__client_phones: names, emails, address keys, phones with
      extensions, +1, dots and dashes all brought to one format.
 2. intermediate: the identity graph
    - int_identity_nodes: every phone number, Jobber client, and call with no usable number.
@@ -50,23 +53,26 @@ node 18+ for the note check and writes out/*.json:
 3. marts
    - dim_customer, map_call_customer, map_client_customer: one key per customer, and every call and client mapped to it.
    - fct_leads: one customer's run of calls is a lead (a gap over new_lead_gap_days, 30, starts a new one). A lead is
-     booked when a Jobber job for the same customer is created from its first call to booked_window_days after its last.
+     booked when a Jobber job for the same customer is created from its first call to that job's own window after its
+     last: 2 days for a repair, 14 for an install, booked_window_days (7) for anything else. It keeps the job that
+     booked it, that job's type and the window it had.
    - fct_leads_phone_only: the same logic keyed on the phone number alone, the "before" number.
-   - mart_booking_rate: both methods, by month and for the whole period.
-   - mart_booking_window_curve: the one-key booking rate at every window from 0 to 30 days (see How the window was
-     chosen).
+   - mart_booking_rate: both methods, by month and for the whole period, with the windows it used.
+   - mart_booked_by_job_type: the booked leads split by the type of the job that booked them.
+   - mart_booking_window_curve: the one-key booking rate at every default window from 0 to 30 days (see The booked
+     window).
    - mart_tie_out: the counts every test below ties to.
    - review_queue, kept_separate, proposed_changes, audit_log: the pairs a person decides, same-name customers at
      different addresses listed so nobody merges them by hand, the merges the strong rules propose, and their log.
-   - qa_booked_tag_without_job: calls tagged Booked whose lead has no Jobber job once the window has passed.
+   - qa_booked_tag_without_job: calls tagged Booked whose lead has no Jobber job once the longest window has passed.
 
-Results at the 7-day window: 950 calls in (70 marked not a lead, 880 lead calls, 6 with no usable number), 465 Jobber
+Results: 950 calls in (70 marked not a lead, 880 lead calls, 6 with no usable number), 465 Jobber
 clients and 295 jobs become 670 customers. The strong rules propose 50 merges, 79 pairs are held for a person and 14
 same-name pairs are kept separate.
 
 ## The tests, and what each one stops
 
-33 in total.
+43 in total: 39 data tests and 4 unit tests.
 
 - unique and not_null on every key (customer_key, call_id, client_id, both lead_id columns, pair_id, change_id,
   window_days): a customer, call, lead, change or window counted twice or lost.
@@ -87,81 +93,120 @@ same-name pairs are kept separate.
   and booked leads as mart_booking_rate, so the curve and the headline rate drifted apart.
 - assert_window_curve_never_decreases: a longer window shows fewer booked leads than a shorter one, so a change to the
   curve model broke its running count.
-- warn_booked_tag_without_job (warn): lists calls the office tagged Booked with no Jobber job once the window has
-  passed: 30 at 3 days, 29 at 7, 25 at 14. It warns instead of failing because a person has to look: at 7 days, 8 are
-  planted on purpose (no job at all) and the test lists all 8; the other 21 are households that do have a Jobber
-  job, just not one the key ties to that lead inside the window.
+- accepted_values and not_null on the job types: a type the windows do not know.
+- booked_window_by_job_type, and the same for the phone-only method (unit tests): a wrong window. A repair exactly 2
+  days after the last call books and one second later does not; the same for an install at 14 days and any other job at
+  the default; a late repair does not hide an install that came in time; days count from the last call, not the first.
+  They read the repair and install windows from dbt_project.yml.
+- default_window_follows_its_setting (unit test): moving booked_window_days moved a repair or an install, or did not
+  move the rest.
+- job_type_from_title (unit test): a title landed on the wrong type.
+- assert_booked_leads_follow_the_client_windows: checks every job and every lead again from the raw job titles, for
+  the customer key and for the phone number alone, with 2 and 14 written out in the test. A job whose title or
+  setting gives it the wrong window fails even when no lead's result depends on it.
+- assert_booked_by_job_type_adds_up: the split by job type does not add up to the booking rate, or shows a window its
+  leads were not booked with.
+- warn_booked_tag_without_job (warn): lists calls the office tagged Booked with no Jobber job. With no job there is no
+  job type yet, so it waits out the longest window (14 days) before it calls one missing. It lists 25, and warns
+  instead of failing because a person has to look: 8 are planted on purpose (no job at all) and it lists all 8; the
+  other 17 are households that do have a Jobber job, just not one the key ties to that lead inside its window.
 
 ## The booked window
 
-7 days is my default, not a rule. It is a dbt var (booked_window_days in dbt_project.yml), so every model and test
-uses the same number and 3 and 14 run beside it:
+The window depends on the job's type, set in dbt_project.yml:
 
-| Window | Booked leads, one customer key | Phone number only |
+    booked_window_days_by_job_type:
+      repair: 2
+      install: 14
+    booked_window_days: 7          # every other job
+    job_type_title_words:
+      repair: ["repair"]
+      install: ["install"]
+
+| Job type | Window | Jobber jobs | Leads it booked, one customer key | Phone number only |
+|---|---|---|---|---|
+| repair | 2 days | 67 | 33 | 34 |
+| install | 14 days | 39 | 34 | 31 |
+| other | 7 days | 189 | 142 | 143 |
+| all | | 295 | 209 of 572 (36.5%) | 208 of 589 (35.3%) |
+
+With one 7-day window for every job it was 223 of 572 (39.0%) on the customer key and 222 of 589 (37.7%) by phone.
+
+- A day is 24 hours from the lead's last call, so a repair books up to 48 hours after it.
+- Every job is checked against its own window. A lead with a repair that came too late and an install that came in time
+  is booked, by the install.
+- The type comes from the job title, because that is what this data has. Repair is Furnace repair and Heat pump repair;
+  install is Thermostat install. Furnace replacement estimate and Water heater replacement say neither word, so they
+  stay on the default. If the shop counts a replacement as an install, add "replacement" to the install words and to
+  the two tests that write the rule out, job_type_from_title and assert_booked_leads_follow_the_client_windows. They
+  fail until they agree.
+- A title that fits no type, or both, is "other". If a real account has a job type field, stg_jobber__jobs is the one
+  place to read it.
+- A wrong window in the settings stops the build. Tried on purpose: repair at 1 or 3 days, install at 13 or 15, the
+  two swapped, the types ignored, and a tune-up, a duct cleaning or a maintenance visit counted as a repair or as an
+  install. Each one fails. A window that is not a whole number stops it too. The default is not pinned to 7, because
+  it is meant to be moved (next section); the tests check that every other job really uses it.
+
+### The default for everything else
+
+7 days is my default, not a rule, and it can be moved from the command line:
+
+| Default window | Booked leads, one customer key | Phone number only |
 |---|---|---|
-| 3 days | 172 of 572 (30.1%) | 173 of 589 (29.4%) |
-| 7 days | 223 of 572 (39.0%) | 222 of 589 (37.7%) |
-| 14 days | 251 of 572 (43.9%) | 250 of 589 (42.4%) |
+| 3 days | 179 of 572 (31.3%) | 178 of 589 (30.2%) |
+| 7 days | 209 of 572 (36.5%) | 208 of 589 (35.3%) |
+| 14 days | 227 of 572 (39.7%) | 227 of 589 (38.5%) |
 
-A week leaves time for a callback and a scheduled visit without crediting a call for a job that came weeks later. The
-right window is the one the business already counts as a booked lead, so it is set once per client.
-
-### How the window was chosen
-
-7 days was my starting default, for the reason above. To check it instead of assuming it, mart_booking_window_curve
-measures every window from 0 to 30 days on the same leads and the same job rule as fct_leads, so only the window
-moves. Each row is how many leads count as booked at that window and how many more the
-one extra day adds:
+A week leaves time for a callback and a scheduled visit without crediting a call for a job that came weeks later. To
+check it instead of assuming it, mart_booking_window_curve measures every default from 0 to 30 days on the same leads
+and the same job rule as fct_leads. Repairs and installs keep their own windows on every row, so only the rest moves:
 
     python -c "import duckdb; print(duckdb.connect('one_key.duckdb').sql('select window_days, booked_leads, booking_rate, added_vs_previous_day from mart_booking_window_curve order by window_days'))"
 
-| Window | Booked leads (of 572) | Booking rate | Added vs one day shorter |
+| Default window | Booked leads (of 572) | Booking rate | Added vs one day shorter |
 |---|---|---|---|
-| 0 days | 0 | 0.0% |  |
-| 1 day | 149 | 26.0% | 149 |
-| 2 days | 158 | 27.6% | 9 |
-| 3 days | 172 | 30.1% | 14 |
-| 4 days | 184 | 32.2% | 12 |
-| 5 days | 198 | 34.6% | 14 |
-| 6 days | 212 | 37.1% | 14 |
-| 7 days | 223 | 39.0% | 11 |
-| 8 days | 232 | 40.6% | 9 |
-| 9 days | 237 | 41.4% | 5 |
-| 10 days | 238 | 41.6% | 1 |
-| 11 days | 240 | 42.0% | 2 |
-| 12 days | 243 | 42.5% | 3 |
-| 13 days | 247 | 43.2% | 4 |
-| 14 days | 251 | 43.9% | 4 |
-| 15 days | 253 | 44.2% | 2 |
-| 16 days | 254 | 44.4% | 1 |
-| 17 days | 256 | 44.8% | 2 |
-| 18 days | 258 | 45.1% | 2 |
-| 19 days | 258 | 45.1% | 0 |
-| 20 days | 260 | 45.5% | 2 |
-| 21 days | 260 | 45.5% | 0 |
-| 22 days | 261 | 45.6% | 1 |
-| 23 to 30 days | 261 | 45.6% | 0 each day |
+| 0 days | 67 | 11.7% |  |
+| 1 day | 167 | 29.2% | 100 |
+| 2 days | 172 | 30.1% | 5 |
+| 3 days | 179 | 31.3% | 7 |
+| 4 days | 186 | 32.5% | 7 |
+| 5 days | 196 | 34.3% | 10 |
+| 6 days | 203 | 35.5% | 7 |
+| 7 days | 209 | 36.5% | 6 |
+| 8 days | 216 | 37.8% | 7 |
+| 9 days | 219 | 38.3% | 3 |
+| 10 days | 220 | 38.5% | 1 |
+| 11 days | 222 | 38.8% | 2 |
+| 12 days | 223 | 39.0% | 1 |
+| 13 days | 226 | 39.5% | 3 |
+| 14 days | 227 | 39.7% | 1 |
+| 15 to 16 days | 227 | 39.7% | 0 each day |
+| 17 days | 229 | 40.0% | 2 |
+| 18 days | 230 | 40.2% | 1 |
+| 19 days | 230 | 40.2% | 0 |
+| 20 days | 232 | 40.6% | 2 |
+| 21 days | 232 | 40.6% | 0 |
+| 22 days | 233 | 40.7% | 1 |
+| 23 to 30 days | 233 | 40.7% | 0 each day |
 
-Day 1 is the big step: 149 leads, 145 of them with the job created within 3 hours of the call. Days 2 to 8 add 9 to 14
-leads each, from day 9 it is 0 to 5 a day, and nothing is added after day 22. So 7 days counts 223 of the 261 leads
-that book by day 30, and 14 days counts 251.
+The 67 at 0 days are the leads a repair or an install books inside its own window. Day 1 is the big step, days 2 to 8
+add 5 to 10 leads each, from day 9 it is 0 to 3 a day, and nothing is added after day 22.
 
-The window is a setting per client, not one number for everyone. For a real shop it is picked from that shop's own
-curve and its own definition of a booked lead (booked on the call, booked within a week, or the visit done): the curve
-shows what each extra day adds, and the definition the business already uses picks the point on it.
+For a real shop the default is picked from that shop's own curve and its own definition of a booked lead (booked on the
+call, booked within a week, or the visit done): the curve shows what each extra day adds, and the definition the
+business already uses picks the point on it.
 
 On this made-up shop the shape comes from how scripts/generate_shop.py makes the data: it books about half of its
 leads, most of those on the call (the job a few minutes to 3 hours later) and the others a few hours to about 22 days
-after the last call. So the curve here shows the method, not a real shop's answer, and the flat line from day 23 is
-where the generator stops, not a finding.
+after the last call. It does not time a repair differently from an install. So the curve and the split by type show the
+method, not a real shop's answer.
 
-Against the made-up ground truth (scripts/eval.py, which runs the same leads and window on the true household and
-writes truth_booking_curve and booking_gap to out/eval.json), the true rate at 7 days is 248 of 528 leads (47.0%),
-against 223 of 572 (39.0%) on the one customer key. The whole gap is in the 88 households the key has not fully joined
-yet (their calls and Jobber clients sit on more than one key, or share a key with another household): the truth counts
-them as 95 leads with 51 booked, the key as 139 leads with 26 booked. For the other 405 households the key and the
-truth agree exactly, 197 of 433. The true curve has the same shape: it also jumps on day 1 and adds nothing after
-day 22.
+Against the made-up ground truth (scripts/eval.py, which runs the same leads and windows on the true household and
+writes truth_booking_curve and booking_gap to out/eval.json), the true rate is 232 of 528 leads (43.9%), against 209 of
+572 (36.5%) on the one customer key. The whole gap is in the 88 households the key has not fully joined yet (their calls
+and Jobber clients sit on more than one key, or share a key with another household): the truth counts them as 95 leads
+with 50 booked, the key as 139 leads with 27 booked. For the other 405 households the key and the truth agree exactly,
+182 of 433.
 
 ## Data-quality notes on the review queue
 
@@ -197,6 +242,6 @@ To call the model again: `npm install`, set ANTHROPIC_API_KEY, then `RUN_AGENT=1
 - CallRail and Jobber only. CallRail fields follow its public v3 API; Jobber fields follow its GraphQL Client,
   PhoneNumber and Job objects, flattened. Confirm both on the first real pull.
 - Nothing is written back to Jobber or CallRail: proposed_changes and audit_log are tables.
-- A booked window over 30 days (new_lead_gap_days) can let one job book two leads of the same customer. assert_tie_out
+- A default window over 30 days (new_lead_gap_days) can let one job book two leads of the same customer. assert_tie_out
   fails the build once booked leads outnumber the jobs that booked them: on this data, from 42 days.
 - The n8n flows, Looker dashboards and close rate are not built here.

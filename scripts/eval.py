@@ -31,7 +31,10 @@ for call, cl in rows: link[call].add(client_hh[cl])
 linked_ok = sum(1 for call, hhs in link.items() if call_hh[call] in hhs and len(hhs) == 1)
 matcher.update({"lead_calls_linked_to_a_jobber_client": len(link), "linked_to_the_right_household": linked_ok,
                 "call_link_precision": round(linked_ok / len(link), 4) if link else None})
-# 2. true booking rate: same lead and window rules, keyed on the true household
+# 2. true booking rate: same lead and window rules, keyed on the true household. Repairs and installs keep their own
+# window from the run; window_days below is the default window, for every other job.
+job_type = dict(q("select job_id, job_type from stg_jobber__jobs"))
+own_window = dict(q("select distinct job_type, window_days from mart_booked_by_job_type where job_type <> 'other'"))
 def epoch(s): return dt.datetime.fromisoformat(s).timestamp()
 calls = [r for r in csv.DictReader(open(os.path.join(here, 'seeds', 'raw_callrail__calls.csv'))) if r['lead_status'] != 'not_a_lead']
 jobs = list(csv.DictReader(open(os.path.join(here, 'seeds', 'raw_jobber__jobs.csv'))))
@@ -39,7 +42,7 @@ def truth_rate(window_days, gap_days=30, households=None):
     per = collections.defaultdict(list)
     for c in calls: per[call_hh[c['id']]].append(epoch(c['start_time']))
     hh_jobs = collections.defaultdict(list)
-    for j in jobs: hh_jobs[client_hh[j['client_id']]].append(epoch(j['createdAt']))
+    for j in jobs: hh_jobs[client_hh[j['client_id']]].append((epoch(j['createdAt']), own_window.get(job_type[j['id']], window_days)))
     leads = booked = 0
     for hh, ts in per.items():
         if households is not None and hh not in households: continue
@@ -49,15 +52,15 @@ def truth_rate(window_days, gap_days=30, households=None):
             else: eps[-1][1] = t
         for a, b in eps:
             leads += 1
-            if any(a <= j <= b + window_days * 86400 for j in hh_jobs.get(hh, [])): booked += 1
+            if any(a <= j <= b + days * 86400 for j, days in hh_jobs.get(hh, [])): booked += 1
     return {"leads": leads, "booked_leads": booked, "booking_rate": round(booked / leads, 4)}
 truth = {str(w): truth_rate(w) for w in (3, 7, 14)}
-# the same truth at every window of mart_booking_window_curve, beside the one-key curve
+# the same truth at every default window of mart_booking_window_curve, beside the one-key curve
 truth_curve = [{"window_days": w, "one_key": {"leads": l, "booked_leads": b}, "truth": truth_rate(w)}
                for w, l, b in q("select window_days, leads, booked_leads from mart_booking_window_curve order by window_days")]
-# where the gap sits at this run's window: households whose calls and Jobber clients sit on one key of their own,
+# where the gap sits at this run's windows: households whose calls and Jobber clients sit on one key of their own,
 # and the rest (on more than one key, or on a key shared with another household)
-window = q("select max(booked_window_days) from fct_leads")[0][0]
+window = q("select max(default_window_days) from mart_booking_rate")[0][0]
 hh_keys, key_hhs = collections.defaultdict(set), collections.defaultdict(set)
 for call, k in q("select call_id, customer_key from map_call_customer where not is_not_a_lead"): hh_keys[call_hh[call]].add(k)
 for cl, k in client_key.items(): hh_keys[client_hh[cl]].add(k)
@@ -70,7 +73,7 @@ key_leads = q("select lead_key, is_booked from fct_leads")
 def key_rate(on_apart):
     booked = [b for k, b in key_leads if (k in apart_keys) == on_apart]
     return {"leads": len(booked), "booked_leads": sum(booked), "booking_rate": round(sum(booked) / len(booked), 4) if booked else None}
-gap = {"window_days": window, "households_with_lead_calls": len(callers),
+gap = {"default_window_days": window, "own_windows": own_window, "households_with_lead_calls": len(callers),
        "joined": {"households": len(callers - apart), "truth": truth_rate(window, households=callers - apart), "one_key": key_rate(False)},
        "not_fully_joined": {"households": len(apart), "truth": truth_rate(window, households=apart), "one_key": key_rate(True)}}
 # 3. the Booked-tag test

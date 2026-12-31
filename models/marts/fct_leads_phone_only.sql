@@ -6,7 +6,7 @@ with keyed_calls as (
     where not is_not_a_lead
 ),
 keyed_jobs as (
-    select j.job_id, p.phone_e164 as lead_key, j.created_epoch
+    select j.job_id, p.phone_e164 as lead_key, j.created_epoch, j.job_type
     from {{ ref('stg_jobber__jobs') }} j
     join {{ ref('stg_jobber__client_phones') }} p using (client_id)
     where p.phone_e164 is not null

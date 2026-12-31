@@ -7,6 +7,13 @@ models:
         tests: [not_null]
       - name: tagged_booked
         tests: [not_null]
+  - name: stg_jobber__jobs
+    columns:
+      - name: job_type
+        description: From the title. "other" when it fits no type in job_type_title_words, or more than one.
+        tests:
+          - not_null
+          - accepted_values: {arguments: {values: ['repair', 'install', 'other']}}
   - name: dim_customer
     description: One row per customer across CallRail and Jobber.
     columns:
@@ -41,8 +48,15 @@ models:
       - name: method
         tests:
           - accepted_values: {arguments: {values: ['phone_only', 'one_customer_key']}}
+  - name: mart_booked_by_job_type
+    description: Booked leads by the type of the job that booked them, with that type's window.
+    columns:
+      - name: job_type
+        tests:
+          - not_null
+          - accepted_values: {arguments: {values: ['repair', 'install', 'other']}}
   - name: mart_booking_window_curve
-    description: Booking rate on the one customer key at every booked window from 0 to 30 days.
+    description: Booking rate on the one customer key at every default window from 0 to 30 days, each typed window fixed.
     columns:
       - name: window_days
         tests: [unique, not_null]
