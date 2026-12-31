@@ -101,8 +101,9 @@ same-name pairs are kept separate.
 - default_window_follows_its_setting (unit test): moving booked_window_days moved a repair or an install, or did not
   move the rest.
 - job_type_from_title (unit test): a title landed on the wrong type.
-- assert_booked_leads_follow_the_client_windows: checks every lead in the shop again from the raw job titles, with 2
-  and 14 written out in the test, so it shares no window code with the models.
+- assert_booked_leads_follow_the_client_windows: checks every job and every lead again from the raw job titles, for
+  the customer key and for the phone number alone, with 2 and 14 written out in the test. A job whose title or
+  setting gives it the wrong window fails even when no lead's result depends on it.
 - assert_booked_by_job_type_adds_up: the split by job type does not add up to the booking rate, or shows a window its
   leads were not booked with.
 - warn_booked_tag_without_job (warn): lists calls the office tagged Booked with no Jobber job. With no job there is no
@@ -141,9 +142,10 @@ With one 7-day window for every job it was 223 of 572 (39.0%) on the customer ke
   fail until they agree.
 - A title that fits no type, or both, is "other". If a real account has a job type field, stg_jobber__jobs is the one
   place to read it.
-- A wrong window stops the build. Tried on purpose: repair at 1 or 3 days, install at 13 or 15, the two swapped,
-  and the types ignored. Each one fails. A window that is not a whole number stops it too. The default is not pinned
-  to 7, because it is meant to be moved (next section); the tests check that every other job really uses it.
+- A wrong window in the settings stops the build. Tried on purpose: repair at 1 or 3 days, install at 13 or 15, the
+  two swapped, the types ignored, and a tune-up, a duct cleaning or a maintenance visit counted as a repair or as an
+  install. Each one fails. A window that is not a whole number stops it too. The default is not pinned to 7, because
+  it is meant to be moved (next section); the tests check that every other job really uses it.
 
 ### The default for everything else
 
